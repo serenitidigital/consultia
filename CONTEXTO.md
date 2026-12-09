@@ -185,7 +185,7 @@ Si el calendario no carga (por ejemplo, un navegador que bloquea contenido de ot
 - **14 calendarios personales**, uno por especialista, cada uno ligado al usuario de su especialista (así cada quien ve sus citas, ajusta su horario y puede conectar Google Calendar, Zoom o Meet), y **10 grupos**, uno por especialidad. Los enlaces están en la sección 4.
 - 9 dic 2026: se reemplazaron los calendarios tipo «evento» (sin responsable) por estos personales. Los IDs viejos quedan desactivados; la página de gracias todavía los reconoce por si alguien agenda con un enlace viejo.
 - Configuración actual (provisional, cada especialista la ajusta): lunes a viernes 9:00–18:00, mínimo 3 horas de anticipación, hasta 30 días adelante, confirmación automática, dirección Paseo Solares 228.
-- Duraciones provisionales: psicología 50 min, dental 45, nutrición 45, acupuntura 60, fisioterapia 60, el resto 30. **Por confirmar.**
+- Duraciones provisionales: Dra. Wendy 60 min (confirmado 9 dic 2026), resto de psicología 50 min, dental 45, nutrición 45, acupuntura 60, fisioterapia 60, el resto 30. **Por confirmar.**
 - El calendario está en **español**, con la semana empezando en domingo.
 - Enlaces **permanentes** (no se rompen si alguien cambia el nombre): especialista `https://api.leadconnectorhq.com/widget/booking/<calendarId>`, especialidad `https://api.leadconnectorhq.com/widget/group/<groupId>`.
 - Mensaje al terminar (para quien agenda con el enlace directo, fuera del sitio): «¡Listo! Tu cita quedó apartada. En unos minutos te llega la confirmación por correo con la dirección y cómo llegar.» Nota: «Si es tu primera vez, llega 10 minutos antes.»
