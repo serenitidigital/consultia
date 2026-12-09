@@ -90,7 +90,7 @@ jobs:
           [ "$BORRAR" = "true" ] && opciones+=(--delete)
           [ "$MODO" = "publicar" ] || opciones+=(--dry-run)
           echo "Revisión de formato (sin mostrar valores):"
-          [[ "$U" =~ ^u[0-9]+$ ]] && echo "- Usuario: formato correcto (u + ${#U}-1 cifras)" || echo "::warning::El usuario no tiene el formato u + números (largo ${#U}). Revisa espacios o texto extra."
+          [[ "$U" =~ ^u[0-9]+$ ]] && echo "- Usuario: formato correcto" || echo "::warning::El usuario no tiene el formato u + números (largo ${#U}). Revisa espacios o texto extra."
           [[ "$P" =~ ^[0-9]+$ ]] && echo "- Puerto: solo números" || echo "::warning::El puerto tiene algo distinto a números."
           [[ "$H" =~ ^[0-9.]+$ ]] && echo "- Host: IP con formato correcto" || echo "- Host: no es una IP (largo ${#H})"
           if ! ssh -i ~/.ssh/hostinger -p "$P" -o BatchMode=yes -o IdentitiesOnly=yes "$U@$H" true; then

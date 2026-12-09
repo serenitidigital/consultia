@@ -30,7 +30,7 @@ DOMINIO = "https://consultiasalud.com"
 
 # Lo que no se sube al servidor.
 EXCLUIR = {".git", ".github", "deploy", "_produccion", "originales",
-           "CONTEXTO.md", "README.md", ".nojekyll", "robots.txt", ".DS_Store"}
+           "CONTEXTO.md", "README.md", ".nojekyll", ".gitignore", "robots.txt", ".DS_Store"}
 # Páginas que se quedan fuera de Google aunque el sitio sí se indexe.
 SIGUEN_NOINDEX = {"gracias/index.html", "404.html"}
 
