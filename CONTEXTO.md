@@ -131,6 +131,8 @@ js/gracias.js              Llena la página de gracias según el calendario
 js/buscar-datos.js         Datos del buscador
 img/ · fonts/              Fotos optimizadas y tipografías
 robots.txt                 En esta copia de prueba bloquea a Google
+deploy/                    Producción en Hostinger: preparar_produccion.py, htaccess, robots.txt
+.github/workflows/         Acción «Publicar en Hostinger»
 sitemap.xml                Mapa del sitio para consultiasalud.com
 CONTEXTO.md                Este archivo
 ```
@@ -141,7 +143,10 @@ CONTEXTO.md                Este archivo
 
 - Esta copia vive en GitHub Pages: cada cambio que se sube a la rama `main` se publica solo en 1 o 2 minutos en https://serenitidigital.github.io/consultia/.
 - Todas las páginas de la copia llevan `noindex,nofollow` y `robots.txt` bloquea todo, para que Google no la confunda con el sitio real.
-- **Al pasar a consultiasalud.com:** quitar el `noindex`, poner el `robots.txt` definitivo (solo bloquea `/gracias/`), y hacer redirecciones 301 de las 7 direcciones viejas de WordPress (inicio, especialidades, especialistas, nosotros, instalaciones, contacto, agendar cita).
+- **Sitio definitivo en Hostinger (consultiasalud.com):** se publica con la acción de GitHub «Publicar en Hostinger» (`.github/workflows/desplegar-hostinger.yml`). Solo corre a mano (Actions → Run workflow), primero en modo `simulacro` y luego `publicar`. Sube por SSH con rsync a `domains/consultiasalud.com/public_html`. Los datos de acceso viven como secretos del repositorio (`HOSTINGER_HOST`, `HOSTINGER_PORT`, `HOSTINGER_USER`, `HOSTINGER_SSH_KEY`), nunca en archivos.
+- Antes de subir, `deploy/preparar_produccion.py` arma una copia aparte (`_produccion/`) sin tocar el repositorio: quita el `noindex` (salvo gracias y 404), cambia las direcciones a su forma limpia (`/especialidades/psicologia`, sin `.html` ni diagonal final) en canonical, datos estructurados y sitemap, pone el `robots.txt` definitivo (`deploy/robots.txt`, solo bloquea `/gracias/`) y el `.htaccess` (`deploy/htaccess`), y deja fuera `originales/`, `CONTEXTO.md` y `README.md`. Así la copia de GitHub Pages sigue oculta y no se editan a mano las páginas del generador.
+- `deploy/htaccess`: HTTPS y sin «www» obligatorios, direcciones limpias, página 404, compresión, caché del navegador, cabeceras de seguridad y redirecciones 301 de las direcciones viejas del WordPress. **Las redirecciones viejas son una estimación**: confirmar las direcciones exactas con el respaldo del WordPress y ajustarlas ahí.
+- Si Serenity cambia la forma de las direcciones en `build_pages.py`, revisar también `deploy/preparar_produccion.py`.
 
 ### 5.5 Medición
 
