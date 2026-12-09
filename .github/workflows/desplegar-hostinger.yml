@@ -89,7 +89,12 @@ jobs:
           opciones=(-rlvzc --chmod=D755,F644 --itemize-changes --filter='P .well-known/')
           [ "$BORRAR" = "true" ] && opciones+=(--delete)
           [ "$MODO" = "publicar" ] || opciones+=(--dry-run)
+          echo "Revisión de formato (sin mostrar valores):"
+          [[ "$U" =~ ^u[0-9]+$ ]] && echo "- Usuario: formato correcto (u + ${#U}-1 cifras)" || echo "::warning::El usuario no tiene el formato u + números (largo ${#U}). Revisa espacios o texto extra."
+          [[ "$P" =~ ^[0-9]+$ ]] && echo "- Puerto: solo números" || echo "::warning::El puerto tiene algo distinto a números."
+          [[ "$H" =~ ^[0-9.]+$ ]] && echo "- Host: IP con formato correcto" || echo "- Host: no es una IP (largo ${#H})"
           if ! ssh -i ~/.ssh/hostinger -p "$P" -o BatchMode=yes -o IdentitiesOnly=yes "$U@$H" true; then
+            ssh -v -i ~/.ssh/hostinger -p "$P" -o BatchMode=yes -o IdentitiesOnly=yes "$U@$H" true 2>&1 | grep -E "Authentications that can continue|Offering public key|Server accepts key|Remote protocol|Connecting to" || true
             echo "::error::Hostinger rechazó la llave. Revisa que la llave pública de arriba sea la misma que está en hPanel > Avanzado > Acceso SSH, y que HOSTINGER_USER sea el usuario de esa pantalla."; exit 1
           fi
           if ! ssh -i ~/.ssh/hostinger -p "$P" -o BatchMode=yes -o IdentitiesOnly=yes "$U@$H" "test -d '$RUTA'"; then
