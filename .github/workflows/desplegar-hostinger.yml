@@ -1,0 +1,110 @@
+# Publica el sitio en Hostinger (consultiasalud.com) por SSH.
+#
+# Solo corre cuando alguien lo lanza a mano: GitHub > Actions > «Publicar en Hostinger» > Run workflow.
+# Necesita estos secretos del repositorio (Settings > Secrets and variables > Actions):
+#   HOSTINGER_HOST      IP del servidor (hPanel > Avanzado > Acceso SSH)
+#   HOSTINGER_PORT      Puerto SSH (en Hostinger suele ser 65002)
+#   HOSTINGER_USER      Usuario SSH (empieza con «u» y números)
+#   HOSTINGER_SSH_KEY   Llave privada SSH completa (la pública va en hPanel)
+# Opcional:
+#   HOSTINGER_RUTA      Carpeta del sitio. Por omisión: domains/consultiasalud.com/public_html
+#   HOSTINGER_KNOWN_HOSTS  Huella del servidor; si no existe se obtiene con ssh-keyscan.
+
+name: Publicar en Hostinger
+
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "simulacro = solo muestra qué cambiaría; publicar = sube el sitio"
+        type: choice
+        options: [simulacro, publicar]
+        default: simulacro
+      borrar_sobrantes:
+        description: "Borrar del servidor lo que no es del sitio nuevo (p. ej. el WordPress). Solo después de respaldarlo."
+        type: boolean
+        default: false
+
+concurrency:
+  group: hostinger
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Armar versión de producción
+        run: python3 deploy/preparar_produccion.py _produccion
+
+      - name: Revisar que estén los secretos
+        env:
+          H: ${{ secrets.HOSTINGER_HOST }}
+          P: ${{ secrets.HOSTINGER_PORT }}
+          U: ${{ secrets.HOSTINGER_USER }}
+          K: ${{ secrets.HOSTINGER_SSH_KEY }}
+        run: |
+          falta=""
+          [ -n "$H" ] || falta="$falta HOSTINGER_HOST"
+          [ -n "$P" ] || falta="$falta HOSTINGER_PORT"
+          [ -n "$U" ] || falta="$falta HOSTINGER_USER"
+          [ -n "$K" ] || falta="$falta HOSTINGER_SSH_KEY"
+          if [ -n "$falta" ]; then echo "::error::Faltan secretos:$falta"; exit 1; fi
+
+      - name: Preparar la llave SSH
+        env:
+          H: ${{ secrets.HOSTINGER_HOST }}
+          P: ${{ secrets.HOSTINGER_PORT }}
+          K: ${{ secrets.HOSTINGER_SSH_KEY }}
+          KH: ${{ secrets.HOSTINGER_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$K" | tr -d '\r' > ~/.ssh/hostinger
+          chmod 600 ~/.ssh/hostinger
+          if [ -n "$KH" ]; then printf '%s\n' "$KH" > ~/.ssh/known_hosts
+          else ssh-keyscan -p "$P" -H "$H" > ~/.ssh/known_hosts 2>/dev/null; fi
+          [ -s ~/.ssh/known_hosts ] || { echo "::error::No se pudo leer la huella del servidor. Revisa HOSTINGER_HOST y HOSTINGER_PORT, y que el Acceso SSH esté activado en hPanel."; exit 1; }
+
+      - name: Subir con rsync
+        env:
+          H: ${{ secrets.HOSTINGER_HOST }}
+          P: ${{ secrets.HOSTINGER_PORT }}
+          U: ${{ secrets.HOSTINGER_USER }}
+          RUTA: ${{ secrets.HOSTINGER_RUTA }}
+          MODO: ${{ inputs.modo }}
+          BORRAR: ${{ inputs.borrar_sobrantes }}
+        run: |
+          RUTA="${RUTA:-domains/consultiasalud.com/public_html}"
+          opciones=(-rlvzc --chmod=D755,F644 --itemize-changes --filter='P .well-known/')
+          [ "$BORRAR" = "true" ] && opciones+=(--delete)
+          [ "$MODO" = "publicar" ] || opciones+=(--dry-run)
+          ssh -i ~/.ssh/hostinger -p "$P" -o BatchMode=yes "$U@$H" "test -d '$RUTA'" \
+            || { echo "::error::No existe la carpeta $RUTA en el servidor. Revisa HOSTINGER_RUTA."; exit 1; }
+          rsync "${opciones[@]}" -e "ssh -i $HOME/.ssh/hostinger -p $P -o BatchMode=yes" \
+            _produccion/ "$U@$H:$RUTA/" | tee rsync.log
+          {
+            echo "### ${MODO^} terminado"
+            echo ""
+            echo "- Archivos nuevos o cambiados: $(grep -c '^<f' rsync.log || true)"
+            echo "- Archivos borrados del servidor: $(grep -c '^\*deleting' rsync.log || true)"
+            [ "$MODO" = "publicar" ] || echo "- Fue un simulacro: no se cambió nada en el servidor."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Revisar el sitio publicado
+        if: inputs.modo == 'publicar'
+        run: |
+          sleep 5
+          for p in / /especialidades/psicologia /especialistas/wendy-barajas /robots.txt /sitemap.xml; do
+            c=$(curl -s -o /dev/null -w '%{http_code}' "https://consultiasalud.com$p")
+            echo "$p -> $c"
+            [ "$c" = "200" ] || echo "::warning::$p respondió $c"
+          done
+
+      - name: Borrar la llave
+        if: always()
+        run: rm -f ~/.ssh/hostinger
