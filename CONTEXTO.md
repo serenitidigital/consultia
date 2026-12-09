@@ -69,20 +69,20 @@ Este archivo reúne todo lo que se ha trabajado en el sitio nuevo y en el agenda
 
 | Especialista | Especialidad | Perfil | Agenda propia (HighLevel) |
 |---|---|---|---|
-| Dra. Wendy Barajas Amézquita — Psicóloga y psicoterapeuta | Psicología | `especialistas/wendy-barajas.html` | `https://api.leadconnectorhq.com/widget/booking/bOq4cTxi79DDgRojXqA0` |
-| Lic. Arantza Sánchez Calao — Psicóloga clínica | Psicología | `especialistas/arantza-sanchez.html` | `https://api.leadconnectorhq.com/widget/booking/dQn0XQVrXCsEhYoMlTxD` |
-| Mtra. Laura Zanatta — Psicóloga y psicoterapeuta | Psicología | `especialistas/laura-zanatta.html` | `https://api.leadconnectorhq.com/widget/booking/44BMPyoNcU5i7UWLi6Vb` |
-| Lic. Tania Serrano Chávez — Psicóloga clínica | Psicología | `especialistas/tania-serrano.html` | `https://api.leadconnectorhq.com/widget/booking/5Db1XSUdzfOsstBiPoTN` |
-| Dr. Ray Daniel López Hernández — Pediatra y neonatólogo | Pediatría | `especialistas/ray-lopez.html` | `https://api.leadconnectorhq.com/widget/booking/JYyTJE9uUHfMT2WV6LVv` |
-| Dr. Marcos Francisco Ávila Pérez — Alergólogo e inmunólogo clínico | Alergología e Inmunología | `especialistas/marcos-avila.html` | `https://api.leadconnectorhq.com/widget/booking/RoDRy2EbSozotM47zrHn` |
-| Dra. Karina Osornio de la Torre — Odontóloga, ortodoncista y ortopedista | Dental | `especialistas/karina-osornio.html` | `https://api.leadconnectorhq.com/widget/booking/Q2zddlI5jFE9VRsVr8zd` |
-| Dr. Carlos A. Pérez Castellanos — Ginecólogo y obstetra | Ginecología | `especialistas/carlos-perez.html` | `https://api.leadconnectorhq.com/widget/booking/ezOVH5wh6Vot6QYJf6VY` |
-| Mtra. Erika Bibiana Pelayo Verdín — Nutrióloga clínica | Nutrición clínica | `especialistas/erika-pelayo.html` | `https://api.leadconnectorhq.com/widget/booking/710nEr0CSyaKUZOfMZsd` |
-| Lic. Mony Covam — Acupuntura y Flores de Bach | Acupuntura y Flores de Bach | `especialistas/mony-covam.html` | `https://api.leadconnectorhq.com/widget/booking/UH0rtTPPnBvLbcD60zoz` |
-| Lic. Eduardo Mora Romero — Fisioterapeuta | Fisioterapia | `especialistas/eduardo-mora.html` | `https://api.leadconnectorhq.com/widget/booking/qSiSfbwjHLxxmrbew29Z` |
-| Dra. Brittany González Landeros — Traumatóloga y ortopedista | Traumatología y Ortopedia | `especialistas/brittany-gonzalez.html` | `https://api.leadconnectorhq.com/widget/booking/J2YIWpv7gW5cyOMyIetw` |
-| Dra. Claudia Santaella — Medicina general | Medicina general | `especialistas/claudia-santaella.html` | `https://api.leadconnectorhq.com/widget/booking/T2tigz33GxXN4WXlmfCM` |
-| Dra. Kimberly Nathalie Pulido — Medicina general | Medicina general | `especialistas/kimberly-pulido.html` | `https://api.leadconnectorhq.com/widget/booking/47xKJG9MNj9Eb3Vp1531` |
+| Dra. Wendy Barajas Amézquita — Psicóloga y psicoterapeuta | Psicología | `especialistas/wendy-barajas.html` | `https://api.leadconnectorhq.com/widget/booking/FHROdvCmPcg2smirFSjW` |
+| Lic. Arantza Sánchez Calao — Psicóloga clínica | Psicología | `especialistas/arantza-sanchez.html` | `https://api.leadconnectorhq.com/widget/booking/nEmjiQ0ryYmdBZQyY34c` |
+| Mtra. Laura Zanatta — Psicóloga y psicoterapeuta | Psicología | `especialistas/laura-zanatta.html` | `https://api.leadconnectorhq.com/widget/booking/k5JcnjXTmcRl48jMWehk` |
+| Lic. Tania Serrano Chávez — Psicóloga clínica | Psicología | `especialistas/tania-serrano.html` | `https://api.leadconnectorhq.com/widget/booking/PorDcx5h7Z7LsQGE9ndu` |
+| Dr. Ray Daniel López Hernández — Pediatra y neonatólogo | Pediatría | `especialistas/ray-lopez.html` | `https://api.leadconnectorhq.com/widget/booking/vTKVsHQSGCHizFhwF3Yp` |
+| Dr. Marcos Francisco Ávila Pérez — Alergólogo e inmunólogo clínico | Alergología e Inmunología | `especialistas/marcos-avila.html` | `https://api.leadconnectorhq.com/widget/booking/V9wdKxK9aefHmAkpIiMB` |
+| Dra. Karina Osornio de la Torre — Odontóloga, ortodoncista y ortopedista | Dental | `especialistas/karina-osornio.html` | `https://api.leadconnectorhq.com/widget/booking/PqcZYpOKCzcfKtH2Nd6h` |
+| Dr. Carlos A. Pérez Castellanos — Ginecólogo y obstetra | Ginecología | `especialistas/carlos-perez.html` | `https://api.leadconnectorhq.com/widget/booking/T1rGhhCebqLyhb3MkxHv` |
+| Mtra. Erika Bibiana Pelayo Verdín — Nutrióloga clínica | Nutrición clínica | `especialistas/erika-pelayo.html` | `https://api.leadconnectorhq.com/widget/booking/BAhaDLzGEqivXYRxrrQQ` |
+| Lic. Mony Covam — Acupuntura y Flores de Bach | Acupuntura y Flores de Bach | `especialistas/mony-covam.html` | `https://api.leadconnectorhq.com/widget/booking/9sYCwJOlQNkEUhUIxX5q` |
+| Lic. Eduardo Mora Romero — Fisioterapeuta | Fisioterapia | `especialistas/eduardo-mora.html` | `https://api.leadconnectorhq.com/widget/booking/z4by0VzqKW5vSvGMj9Sf` |
+| Dra. Brittany González Landeros — Traumatóloga y ortopedista | Traumatología y Ortopedia | `especialistas/brittany-gonzalez.html` | `https://api.leadconnectorhq.com/widget/booking/FiqFXdpnGXTLceIfuofQ` |
+| Dra. Claudia Santaella — Medicina general | Medicina general | `especialistas/claudia-santaella.html` | `https://api.leadconnectorhq.com/widget/booking/eoWOCX6tYITIfiFyf6nB` |
+| Dra. Kimberly Nathalie Pulido — Medicina general | Medicina general | `especialistas/kimberly-pulido.html` | `https://api.leadconnectorhq.com/widget/booking/WNDwjen0vgtG9PrHhhX0` |
 
 La Dra. Wendy Barajas Amézquita es la dueña del centro y también atiende en Psicología. La formación de cada especialista está en su perfil.
 
@@ -182,7 +182,8 @@ Si el calendario no carga (por ejemplo, un navegador que bloquea contenido de ot
 
 ### 7.1 Agendas
 
-- **14 calendarios**, uno por especialista, y **10 grupos**, uno por especialidad. Los enlaces están en la sección 4.
+- **14 calendarios personales**, uno por especialista, cada uno ligado al usuario de su especialista (así cada quien ve sus citas, ajusta su horario y puede conectar Google Calendar, Zoom o Meet), y **10 grupos**, uno por especialidad. Los enlaces están en la sección 4.
+- 9 dic 2026: se reemplazaron los calendarios tipo «evento» (sin responsable) por estos personales. Los IDs viejos quedan desactivados; la página de gracias todavía los reconoce por si alguien agenda con un enlace viejo.
 - Configuración actual (provisional, cada especialista la ajusta): lunes a viernes 9:00–18:00, mínimo 3 horas de anticipación, hasta 30 días adelante, confirmación automática, dirección Paseo Solares 228.
 - Duraciones provisionales: psicología 50 min, dental 45, nutrición 45, acupuntura 60, fisioterapia 60, el resto 30. **Por confirmar.**
 - El calendario está en **español**, con la semana empezando en domingo.
