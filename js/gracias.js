@@ -37,7 +37,7 @@
     const hora = new Intl.DateTimeFormat('es-MX', {hour:'numeric', minute:'2-digit', timeZone: TZ}).format(ini);
     $('gWhen').textContent = dia.charAt(0).toUpperCase() + dia.slice(1) + ', ' + hora;
     const f = params.get('f') ? new Date(params.get('f')) : null;
-    const fin = (f && !isNaN(f) && f > ini) ? f : new Date(ini.getTime() + ((t && t.min) || 50) * 60000);
+    const fin = (f && !isNaN(f) && f > ini) ? f : new Date(ini.getTime() + (((D.calMin || {})[c]) || (t && t.min) || 50) * 60000);
     const z = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
     const titulo = 'Cita en Consultia' + (t ? ' con ' + t.name : '');
     const lugar = 'Consultia Salud Integral, Paseo Solares 228, Solares Residencial, 45019 Zapopan, Jal.';

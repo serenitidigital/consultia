@@ -11,11 +11,12 @@
   let script = 'none';
 
   function estado(box, s){
-    box.classList.remove('is-wait','is-live','is-fallback');
+    box.classList.remove('is-wait','is-live','is-fallback','is-elige');
     box.classList.add('is-' + s);
-    const w = box.querySelector('.agenda-wait'), f = box.querySelector('.agenda-fallback');
+    const w = box.querySelector('.agenda-wait'), f = box.querySelector('.agenda-fallback'), e = box.querySelector('.agenda-elige');
     if(w) w.hidden = s !== 'wait';
     if(f) f.hidden = s !== 'fallback';
+    if(e) e.hidden = s !== 'elige';
   }
   function cargarScript(){
     if(script !== 'none') return;
@@ -27,7 +28,7 @@
     document.body.appendChild(s);
   }
   function cargar(box){
-    if(!box || box.dataset.loaded) return;
+    if(!box || box.dataset.loaded || !box.dataset.src) return;
     box.dataset.loaded = '1';
     estado(box, 'wait');
     const f = document.createElement('iframe');
@@ -40,9 +41,30 @@
     box.appendChild(f);
     cargarScript();
     // Si en 10 s el calendario no respondió, se ofrece abrirlo aparte (si después responde, vuelve a mostrarse)
-    setTimeout(() => { if(!box.classList.contains('is-live')) estado(box, 'fallback'); }, 10000);
+    const n = box.dataset.n = String((+box.dataset.n || 0) + 1);
+    setTimeout(() => { if(box.dataset.n === n && !box.classList.contains('is-live')) estado(box, 'fallback'); }, 10000);
   }
-  function respaldo(){ boxes.forEach(b => { if(!b.classList.contains('is-live')) estado(b, 'fallback'); }); }
+  function respaldo(){ boxes.forEach(b => { if(b.dataset.src && !b.classList.contains('is-live')) estado(b, 'fallback'); }); }
+
+  // Especialistas con varios tipos de cita (p. ej. vacuna 30 min / prueba 1 h): el paciente elige primero
+  // y se carga el calendario de esa duración.
+  document.querySelectorAll('[data-agenda-tipo]').forEach(grupo => {
+    const box = grupo.parentElement.querySelector('[data-agenda]');
+    if(!box) return;
+    estado(box, 'elige');
+    const ops = [...grupo.querySelectorAll('[data-src]')];
+    ops.forEach(op => op.addEventListener('click', () => {
+      if(op.getAttribute('aria-pressed') === 'true') return;
+      ops.forEach(o => o.setAttribute('aria-pressed', o === op ? 'true' : 'false'));
+      const viejo = box.querySelector('iframe'); if(viejo) viejo.remove();
+      box.dataset.src = op.dataset.src; box.dataset.id = op.dataset.id;
+      if(op.dataset.title) box.dataset.title = op.dataset.title;
+      box.querySelectorAll('[data-agenda-link]').forEach(a => { a.href = op.dataset.src; });
+      delete box.dataset.loaded;
+      tr(op.dataset.event || 'agenda_tipo', {pagina: location.pathname});
+      cargar(box);
+    }));
+  });
 
   if(boxes.length){
     // Bloqueado por el entorno (por ejemplo, una vista previa con políticas de seguridad estrictas)

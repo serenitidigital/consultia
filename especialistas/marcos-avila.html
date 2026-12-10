@@ -114,7 +114,7 @@
   <div class="wrap agenda-grid">
     <div class="agenda-copy">
       <h2>Elige tu horario</h2>
-      <p class="agenda-lead">Solo ves los horarios libres de Dr. Marcos. Eliges día y hora, dejas tus datos y listo.</p>
+      <p class="agenda-lead">Primero dinos si vienes a tu vacuna (30 min) o a la prueba inicial (1 hora). Después ves solo los horarios libres de Dr. Marcos que alcanzan para esa cita.</p>
       <ul class="agenda-facts">
         <li><svg class="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path class="chk" d="M8.5 15l2.3 2.3L15.8 12"/></svg><span>Al terminar ves tu confirmación y te llega por correo con la dirección.</span></li>
         <li><svg class="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg><span>Paseo Solares 228, Solares Residencial, Zapopan.</span></li>
@@ -122,14 +122,24 @@
       </ul>
       <p class="agenda-legal">Consultia Salud Integral (Paseo Solares 228, Zapopan) usa tu nombre, teléfono, correo y lo que escribas al agendar para confirmar, recordar y preparar tu cita. Lo que cuentes de tu salud es un dato sensible y solo lo ve quien te atiende. Si no quieres que te pidamos una reseña después, escribe a <a href="mailto:contacto@consultiasalud.com">contacto@consultiasalud.com</a>. <a href="../aviso-de-privacidad/index.html">Aviso de privacidad</a>.</p>
     </div>
-    <div class="agenda-box" data-agenda data-src="https://api.leadconnectorhq.com/widget/booking/V9wdKxK9aefHmAkpIiMB" data-id="V9wdKxK9aefHmAkpIiMB_consultia" data-title="Agenda de Dr. Marcos Francisco Ávila Pérez en Consultia">
-      <div class="agenda-wait" aria-live="polite"><span class="agenda-spin" aria-hidden="true"></span><p>Cargando horarios disponibles…</p></div>
+    <div class="agenda-col">
+    <fieldset class="agenda-tipo" data-agenda-tipo>
+      <legend>¿A qué vienes?</legend>
+      <div class="agenda-tipo-ops">
+        <button type="button" class="agenda-tipo-op" aria-pressed="false" data-src="https://api.leadconnectorhq.com/widget/booking/V9wdKxK9aefHmAkpIiMB" data-id="V9wdKxK9aefHmAkpIiMB_consultia" data-title="Agenda de vacuna con Dr. Marcos Francisco Ávila Pérez en Consultia" data-event="agenda_tipo_vacuna"><strong>Vacuna</strong><span>Cita de 30 minutos</span></button>
+        <button type="button" class="agenda-tipo-op" aria-pressed="false" data-src="https://api.leadconnectorhq.com/widget/booking/t0A7DOaA6l4uCbyCNjf4" data-id="t0A7DOaA6l4uCbyCNjf4_consultia" data-title="Agenda de prueba inicial con Dr. Marcos Francisco Ávila Pérez en Consultia" data-event="agenda_tipo_prueba"><strong>Prueba inicial</strong><span>Primera vez · 1 hora</span></button>
+      </div>
+    </fieldset>
+    <div class="agenda-box" data-agenda data-agenda-espera data-src="" data-id="" data-title="Agenda de Dr. Marcos Francisco Ávila Pérez en Consultia">
+      <div class="agenda-elige"><p class="agenda-fb-t">Elige el tipo de cita</p><p>Arriba escoge si vienes a tu vacuna (30 min) o a la prueba inicial (1 hora) y aquí te mostramos los horarios que alcanzan.</p></div>
+      <div class="agenda-wait" aria-live="polite" hidden><span class="agenda-spin" aria-hidden="true"></span><p>Cargando horarios disponibles…</p></div>
       <div class="agenda-fallback" hidden>
         <p class="agenda-fb-t">Abre los horarios disponibles</p>
         <p>La agenda se abre en una pestaña aparte. Al terminar te llega la confirmación por correo.</p>
-        <a class="btn btn-primary" href="https://api.leadconnectorhq.com/widget/booking/V9wdKxK9aefHmAkpIiMB" target="_blank" rel="noopener" data-event="clic_agenda_externa"><svg class="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path class="chk" d="M8.5 15l2.3 2.3L15.8 12"/></svg>Ver horarios disponibles</a>
+        <a class="btn btn-primary" data-agenda-link href="https://api.leadconnectorhq.com/widget/booking/V9wdKxK9aefHmAkpIiMB" target="_blank" rel="noopener" data-event="clic_agenda_externa"><svg class="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path class="chk" d="M8.5 15l2.3 2.3L15.8 12"/></svg>Ver horarios disponibles</a>
       </div>
-      <noscript><a class="btn btn-primary" href="https://api.leadconnectorhq.com/widget/booking/V9wdKxK9aefHmAkpIiMB" target="_blank" rel="noopener">Ver horarios disponibles</a></noscript>
+      <noscript><a class="btn btn-primary" href="https://api.leadconnectorhq.com/widget/booking/V9wdKxK9aefHmAkpIiMB" target="_blank" rel="noopener">Vacuna (30 min)</a> <a class="btn btn-primary" href="https://api.leadconnectorhq.com/widget/booking/t0A7DOaA6l4uCbyCNjf4" target="_blank" rel="noopener">Prueba inicial (1 hora)</a></noscript>
+    </div>
     </div>
   </div>
 </section>

@@ -74,7 +74,7 @@ Este archivo reúne todo lo que se ha trabajado en el sitio nuevo y en el agenda
 | Mtra. Laura Zanatta — Psicóloga y psicoterapeuta | Psicología | `especialistas/laura-zanatta.html` | `https://api.leadconnectorhq.com/widget/booking/k5JcnjXTmcRl48jMWehk` |
 | Lic. Tania Serrano Chávez — Psicóloga clínica | Psicología | `especialistas/tania-serrano.html` | `https://api.leadconnectorhq.com/widget/booking/PorDcx5h7Z7LsQGE9ndu` |
 | Dr. Ray Daniel López Hernández — Pediatra y neonatólogo | Pediatría | `especialistas/ray-lopez.html` | `https://api.leadconnectorhq.com/widget/booking/vTKVsHQSGCHizFhwF3Yp` |
-| Dr. Marcos Francisco Ávila Pérez — Alergólogo e inmunólogo clínico | Alergología e Inmunología | `especialistas/marcos-avila.html` | `https://api.leadconnectorhq.com/widget/booking/V9wdKxK9aefHmAkpIiMB` |
+| Dr. Marcos Francisco Ávila Pérez — Alergólogo e inmunólogo clínico | Alergología e Inmunología | `especialistas/marcos-avila.html` | Vacuna 30 min: `https://api.leadconnectorhq.com/widget/booking/V9wdKxK9aefHmAkpIiMB` · Prueba inicial 1 h: `https://api.leadconnectorhq.com/widget/booking/t0A7DOaA6l4uCbyCNjf4` (el paciente elige el tipo antes de ver el calendario) |
 | Dra. Karina Osornio de la Torre — Odontóloga, ortodoncista y ortopedista | Dental | `especialistas/karina-osornio.html` | `https://api.leadconnectorhq.com/widget/booking/PqcZYpOKCzcfKtH2Nd6h` |
 | Dr. Carlos A. Pérez Castellanos — Ginecólogo y obstetra | Ginecología | `especialistas/carlos-perez.html` | `https://api.leadconnectorhq.com/widget/booking/T1rGhhCebqLyhb3MkxHv` |
 | Mtra. Erika Bibiana Pelayo Verdín — Nutrióloga clínica | Nutrición clínica | `especialistas/erika-pelayo.html` | `https://api.leadconnectorhq.com/widget/booking/BAhaDLzGEqivXYRxrrQQ` |
