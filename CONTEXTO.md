@@ -217,6 +217,8 @@ Lo único manual: revisar «Nueva solicitud», escribirle al paciente, pasar la 
 3. **«3 · Cita cancelada o no llegó»**: si se cancela → SMS para reagendar y tarjeta a «Cancelada»; si no llegó → etiqueta «no llegó», SMS y tarjeta a «No llegó». Saca al paciente del flujo 2. Envía entre 8:00 y 21:00.
 4. **«4 · Recordatorio de revisión (recurrencia)»**: 7 días antes de la fecha en `consultia_proxima_revision` → SMS y correo → si no agenda, 3 días después otro SMS y aviso interno a Wendy. Envía de 10:00 a 20:00, lunes a sábado.
 
+**Remitente de los correos:** los 4 flujos y cada paso de correo salen de «Consultia Salud Integral» <contacto@consultiasalud.com>, con el dominio de envío mail.consultiasalud.com ya configurado en HighLevel. Los avisos internos (flujos 1 y 4) le llegan a Wendy con copia a contacto@consultiasalud.com.
+
 **Mensajes al paciente:** los correos ya salen. Los mensajes al celular están escritos en los flujos como SMS; el plan es cambiarlos por las plantillas de WhatsApp de la sección 7.6 en cuanto Meta las apruebe.
 
 ### 7.5 Cómo se conecta el sitio con HighLevel
@@ -239,12 +241,12 @@ Lo único manual: revisar «Nueva solicitud», escribirle al paciente, pasar la 
 | `consultia_cita_confirmada` | Enviada, en revisión de Meta | Flujo 2, confirmación | nombre, especialista, fecha, hora | «Cómo llegar» (mapa) |
 | `consultia_recordatorio_dia_antes` | Enviada, en revisión de Meta | Flujo 2, un día antes | nombre, fecha, hora, especialista | Respuestas rápidas «Sí, ahí estaré» y «Necesito cambiarla» |
 | `consultia_recordatorio_hoy` | Enviada, en revisión de Meta | Flujo 2, dos horas antes | nombre, hora, especialista | «Cómo llegar» (mapa) |
-| `consultia_seguimiento_consulta` | Por crear | Flujo 2, al terminar | nombre, especialista | — |
-| `consultia_resena` | Por crear | Flujo 2, al día siguiente | nombre, especialista | «Dejar mi reseña» (Google) |
-| `consultia_cita_cancelada` | Por crear | Flujo 3, cancelada | nombre, especialista | — |
-| `consultia_no_asistio` | Por crear | Flujo 3, no llegó | nombre, especialista | — |
-| `consultia_recordatorio_revision` | Por crear | Flujo 4 (los dos avisos) | nombre | — |
-| `consultia_solicitud_recibida` | Por crear | Flujo 1, al recibir «Arma tu cita» | nombre | — |
+| `consultia_seguimiento_consulta` | Enviada, en revisión de Meta | Flujo 2, al terminar | nombre, especialista | — |
+| `consultia_resena` | Enviada, en revisión de Meta | Flujo 2, al día siguiente | nombre, especialista | «Dejar mi reseña» (Google) |
+| `consultia_cita_cancelada` | Enviada, en revisión de Meta | Flujo 3, cancelada | nombre, especialista | — |
+| `consultia_no_asistio` | Enviada, en revisión de Meta | Flujo 3, no llegó | nombre, especialista | — |
+| `consultia_recordatorio_revision` | Enviada, en revisión de Meta | Flujo 4 (los dos avisos) | nombre | — |
+| `consultia_solicitud_recibida` | Enviada, en revisión de Meta | Flujo 1, al recibir «Arma tu cita» | nombre | — |
 
 **Textos enviados:**
 
@@ -252,7 +254,7 @@ Lo único manual: revisar «Nueva solicitud», escribirle al paciente, pasar la 
 - `consultia_recordatorio_hoy`: «Hola {{1}}, te esperamos hoy a las {{2}} con {{3}}. Estamos en Paseo Solares 228, Solares Residencial, Zapopan: la casa blanca con el letrero vertical «Cuida de ti». Si es tu primera vez, llega 10 minutos antes.»
 - `consultia_cita_confirmada`: el texto está en HighLevel (Configuración › WhatsApp › Plantillas).
 
-**Textos por crear** (con el mismo formato común):
+**Textos de las otras seis** (enviadas el 10 dic 2026, mismo formato común):
 
 - `consultia_seguimiento_consulta`: «Gracias por venir, {{1}}. Si te queda alguna duda sobre las indicaciones de {{2}}, escríbenos por aquí y te ayudamos.» Ejemplos: Ana · Dr. Ray Daniel López Hernández.
 - `consultia_resena`: «Hola {{1}}, ¿cómo te fue en tu consulta con {{2}}? Si quieres contarlo en Google, nos ayuda mucho a que más personas nos encuentren.» Botón «Visite el sitio web», texto «Dejar mi reseña», URL estática `search.google.com/local/writereview?placeid=ChIJ9by50ZepKIQRAzEM7ZW6ATk`.
@@ -304,12 +306,11 @@ El sitio anterior (WordPress con plantilla automática de Hostinger, 7 páginas)
 - Razón social y RFC.
 - Política de cancelación, retrasos e inasistencias.
 - Confirmar horario oficial (sitio vs. Google) y si hay estacionamiento.
-- Un correo de envío con el dominio de Consultia.
 - Revisión legal de las tres páginas legales.
 - Reseñas de Google reales para el sitio (con permiso y nombre).
 
 **WhatsApp (Serenity):**
-- Crear las 6 plantillas que faltan (sección 7.6) y, cuando Meta las apruebe, cambiar los SMS de los flujos por WhatsApp.
+- Cuando Meta apruebe las 9 plantillas (sección 7.6), cambiar los SMS de los flujos por WhatsApp. HighLevel no deja elegir plantillas en revisión.
 
 **Para lanzar en consultiasalud.com (Serenity):**
 - Publicar el sitio en el dominio, quitar `noindex` y poner el `robots.txt` definitivo.
