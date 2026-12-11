@@ -1120,6 +1120,9 @@ a:hover>.go,button:hover>.go,a:hover .hc-txt+.go,.member:hover .go,.who:hover .g
 .agenda-elige[hidden]{display:none}
 .agenda-elige p{max-width:40ch;line-height:1.5}
 .agenda-box.is-elige{min-height:260px}
+.arma-seguro{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:var(--azul-noche);color:var(--crema);font-size:14.5px;line-height:1.45}
+.arma-seguro strong{color:var(--blanco)}
+.arma-seguro[hidden]{display:none}
 .agenda-seguro{background:var(--azul-noche);color:var(--crema);border-radius:var(--radius-lg);padding:20px 22px;display:grid;gap:8px}
 .agenda-seguro-t{font-family:var(--serif);font-weight:700;font-size:21px;color:var(--blanco)}
 .agenda-seguro p{line-height:1.5;font-size:15.5px;max-width:60ch}

@@ -32,10 +32,10 @@
 <link rel="preload" as="image" href="img/hero/fachada.webp" imagesrcset="img/hero/fachada-800.webp 800w, img/hero/fachada.webp 1364w" imagesizes="(max-width:960px) 100vw, 55vw">
 <link rel="preload" href="fonts/besley-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=20261211b">
+<link rel="stylesheet" href="css/site.css?v=20261211c">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script src="js/medicion.js?v=20261211b"></script>
+<script src="js/medicion.js?v=20261211c"></script>
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -645,6 +645,7 @@
         <div class="actions">
           <a class="btn btn-cream" id="armaBtn" data-event="clic_whatsapp_armado" href="#contacto" target="_blank" rel="noopener"><svg class="i-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 1 3.6 6.7L4 20l1.3-3.6A8 8 0 0 1 4 12z"/><circle class="d d1" cx="8.5" cy="12" r="1.15" fill="currentColor" stroke="none"/><circle class="d d2" cx="12" cy="12" r="1.15" fill="currentColor" stroke="none"/><circle class="d d3" cx="15.5" cy="12" r="1.15" fill="currentColor" stroke="none"/></svg>Enviar por WhatsApp</a>
           <a class="hero-link" id="armaBook" href="#especialidades" data-event="clic_agenda_armado" hidden>O elige tú el horario en línea</a>
+          <p class="arma-seguro" id="armaSeguro" hidden><strong>¿Dental por medio de tu aseguradora?</strong> No la agendes aquí: llama directamente a tu aseguradora. Las citas que agendas en esta página son con costo y se pagan directamente en Consultia.</p>
           <a class="hero-link" href="tel:+523319222366" data-event="clic_llamar">O llama al 33 1922 2366</a>
         </div>
         <p class="arma-legal">Consultia Salud Integral (Paseo Solares 228, Zapopan) usa tu nombre, tu WhatsApp, la especialidad y lo que nos cuentes para contactarte y agendar tu cita. Lo que digas de tu salud es un dato sensible y solo lo ve quien te atiende. Para no recibir recordatorios de revisión ni la invitación a dejar una reseña, o para limitar el uso de tus datos, escribe a <a href="mailto:contacto@consultiasalud.com">contacto@consultiasalud.com</a>. <a href="aviso-de-privacidad/index.html" target="_blank" rel="noopener">Aviso de privacidad integral</a>.</p>
@@ -1275,6 +1276,7 @@ const GALERIA = [["img/lugar/recepcion-ancha.webp", "Recepción", "El primer pas
     const s = val('esp'), id = ESP_ID[s];
     if(id){ book.href = 'especialidades/' + id + '.html#agenda'; book.hidden = false; }
     else book.hidden = true;
+    const seg = document.getElementById('armaSeguro'); if(seg) seg.hidden = s !== 'Dental';
   }
   function falla(m, el){ err.textContent = m; err.hidden = false; el.classList.add('is-bad'); el.focus(); }
   function limpia(){ err.hidden = true; nombre.classList.remove('is-bad'); tel.classList.remove('is-bad'); if(ok) ok.classList.remove('is-bad'); }
