@@ -75,6 +75,12 @@ jobs:
           if [ -n "$KH" ]; then printf '%s\n' "$KH" > ~/.ssh/known_hosts
           else ssh-keyscan -p "$P" -H "$H" > ~/.ssh/known_hosts 2>/dev/null; fi
           [ -s ~/.ssh/known_hosts ] || { echo "::error::No se pudo leer la huella del servidor. Revisa HOSTINGER_HOST y HOSTINGER_PORT, y que el Acceso SSH esté activado en hPanel."; exit 1; }
+          if ! ssh-keygen -y -f ~/.ssh/hostinger > /tmp/publica.pub 2>/dev/null; then
+            echo "::error::La llave privada (HOSTINGER_SSH_KEY) no se pudo leer. Vuelve a copiarla completa desde Termius, con las líneas BEGIN y END."; exit 1
+          fi
+          echo "Llave pública que corresponde a la privada guardada (no es secreta):"
+          cat /tmp/publica.pub
+          echo "Huella: $(ssh-keygen -lf /tmp/publica.pub)"
 
       - name: Subir con rsync
         env:
@@ -89,9 +95,20 @@ jobs:
           opciones=(-rlvzc --chmod=D755,F644 --itemize-changes --filter='P .well-known/')
           [ "$BORRAR" = "true" ] && opciones+=(--delete)
           [ "$MODO" = "publicar" ] || opciones+=(--dry-run)
-          ssh -i ~/.ssh/hostinger -p "$P" -o BatchMode=yes "$U@$H" "test -d '$RUTA'" \
-            || { echo "::error::No existe la carpeta $RUTA en el servidor. Revisa HOSTINGER_RUTA."; exit 1; }
-          rsync "${opciones[@]}" -e "ssh -i $HOME/.ssh/hostinger -p $P -o BatchMode=yes" \
+          echo "Revisión de formato (sin mostrar valores):"
+          [[ "$U" =~ ^u[0-9]+$ ]] && echo "- Usuario: formato correcto" || echo "::warning::El usuario no tiene el formato u + números (largo ${#U}). Revisa espacios o texto extra."
+          [[ "$P" =~ ^[0-9]+$ ]] && echo "- Puerto: solo números" || echo "::warning::El puerto tiene algo distinto a números."
+          [[ "$H" =~ ^[0-9.]+$ ]] && echo "- Host: IP con formato correcto" || echo "- Host: no es una IP (largo ${#H})"
+          if ! ssh -i ~/.ssh/hostinger -p "$P" -o BatchMode=yes -o IdentitiesOnly=yes "$U@$H" true; then
+            ssh -v -i ~/.ssh/hostinger -p "$P" -o BatchMode=yes -o IdentitiesOnly=yes "$U@$H" true 2>&1 | grep -E "Authentications that can continue|Offering public key|Server accepts key|Remote protocol|Connecting to" || true
+            echo "::error::Hostinger rechazó la llave. Revisa que la llave pública de arriba sea la misma que está en hPanel > Avanzado > Acceso SSH, y que HOSTINGER_USER sea el usuario de esa pantalla."; exit 1
+          fi
+          if ! ssh -i ~/.ssh/hostinger -p "$P" -o BatchMode=yes -o IdentitiesOnly=yes "$U@$H" "test -d '$RUTA'"; then
+            echo "Carpetas disponibles en domains/:"
+            ssh -i ~/.ssh/hostinger -p "$P" -o BatchMode=yes -o IdentitiesOnly=yes "$U@$H" "ls -1 domains 2>/dev/null" || true
+            echo "::error::No existe la carpeta $RUTA en el servidor. Revisa HOSTINGER_RUTA."; exit 1
+          fi
+          rsync "${opciones[@]}" -e "ssh -i $HOME/.ssh/hostinger -p $P -o BatchMode=yes -o IdentitiesOnly=yes" \
             _produccion/ "$U@$H:$RUTA/" | tee rsync.log
           {
             echo "### ${MODO^} terminado"
