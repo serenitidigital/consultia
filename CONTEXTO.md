@@ -147,6 +147,7 @@ CONTEXTO.md                Este archivo
 - Antes de subir, `deploy/preparar_produccion.py` arma una copia aparte (`_produccion/`) sin tocar el repositorio: quita el `noindex` (salvo gracias y 404), cambia las direcciones a su forma limpia (`/especialidades/psicologia`, sin `.html` ni diagonal final) en canonical, datos estructurados y sitemap, pone el `robots.txt` definitivo (`deploy/robots.txt`, solo bloquea `/gracias/`) y el `.htaccess` (`deploy/htaccess`), y deja fuera `originales/`, `CONTEXTO.md` y `README.md`. Así la copia de GitHub Pages sigue oculta y no se editan a mano las páginas del generador.
 - `deploy/htaccess`: HTTPS y sin «www» obligatorios, direcciones limpias, página 404, compresión, caché del navegador, cabeceras de seguridad y redirecciones 301 de las direcciones viejas del WordPress. **Las redirecciones viejas son una estimación**: confirmar las direcciones exactas con el respaldo del WordPress y ajustarlas ahí.
 - Si Serenity cambia la forma de las direcciones en `build_pages.py`, revisar también `deploy/preparar_produccion.py`.
+- **DNS del dominio (Hostinger › Dominios › consultiasalud.com › DNS). No borrar estos registros:** ALIAS `@` → `consultiasalud.com.cdn.hstgr.net` y CNAME `www` → `www.consultiasalud.com.cdn.hstgr.net` (CDN de Hostinger; sin ellos el sitio deja de abrir). El 10 dic 2026, al pasar el correo a Google, se borraron por error y el sitio se cayó; se repusieron el 11 dic. Los registros de correo correctos son los de Google (MX `smtp.google.com`, SPF, DMARC y verificación) y los de `mail` para HighLevel; los MX, DKIM y autodiscover de Hostinger ya no van. **No usar «Restablecer» en el historial de DNS**: regresa también el correo viejo.
 
 ### 5.5 Medición
 
@@ -218,7 +219,9 @@ Lo único manual: revisar «Nueva solicitud», escribirle al paciente, pasar la 
 3. **«3 · Cita cancelada o no llegó»**: si se cancela → SMS para reagendar y tarjeta a «Cancelada»; si no llegó → etiqueta «no llegó», SMS y tarjeta a «No llegó». Saca al paciente del flujo 2. Envía entre 8:00 y 21:00.
 4. **«4 · Recordatorio de revisión (recurrencia)»**: 7 días antes de la fecha en `consultia_proxima_revision` → SMS y correo → si no agenda, 3 días después otro SMS y aviso interno a Wendy. Envía de 10:00 a 20:00, lunes a sábado.
 
-**Hoy solo salen los correos.** Los SMS y WhatsApp ya están escritos en los flujos y empiezan a salir cuando se conecte el número de WhatsApp Business o SMS de Consultia.
+**Remitente de los correos:** los 4 flujos y cada paso de correo salen de «Consultia Salud Integral» <contacto@consultiasalud.com>, con el dominio de envío mail.consultiasalud.com ya configurado en HighLevel. Los avisos internos (flujos 1 y 4) le llegan a Wendy con copia a contacto@consultiasalud.com.
+
+**Mensajes al paciente:** los correos ya salen. Los mensajes al celular están escritos en los flujos como SMS; el plan es cambiarlos por las plantillas de WhatsApp de la sección 7.6 en cuanto Meta las apruebe.
 
 ### 7.5 Cómo se conecta el sitio con HighLevel
 
@@ -226,6 +229,45 @@ Lo único manual: revisar «Nueva solicitud», escribirle al paciente, pasar la 
 - **Paso a la página de gracias:** al confirmar, el calendario avisa a la página con `['msgsndr-booking-complete', {fingerprint, calendarId}]` (solo trae el calendario, no la fecha ni la hora). `js/agenda.js` lleva a `gracias/index.html?c=<calendarId>` y `js/gracias.js` muestra al especialista correcto.
 - **«Arma tu cita»:** el inicio manda un POST JSON al webhook del flujo 1: `https://services.leadconnectorhq.com/hooks/PpD0xM1u84bbss6eUmo4/webhook-trigger/7ac4f461-44b9-4fb1-bbf4-1eae079f25f9`, con nombre, teléfono, especialidad, para quién, cuándo, mensaje, página de origen y el consentimiento con fecha y hora.
 - **Opcional al lanzar:** configurar en los 14 calendarios que al terminar redirijan a `https://consultiasalud.com/gracias/?e=<id del especialista>`, para que también quien agenda con el enlace directo vea la página de gracias.
+
+### 7.6 WhatsApp (plantillas)
+
+- **Número:** +52 81 3994 0082, conectado a HighLevel por la API oficial (Configuración › WhatsApp), con el nombre visible «Consultia Salud Integral». Cuenta aprobada; **la empresa aún no está verificada en Meta**.
+- **Límite:** sin verificar, Meta deja iniciar conversación con hasta **250 personas distintas al día**. Alcanza para hoy; verificar la empresa en Meta (Business Manager › Centro de seguridad) sube el límite a 2,000. Las respuestas a pacientes que escribieron primero no cuentan.
+- **Regla de Meta:** fuera de las 24 horas desde el último mensaje del paciente, solo se le puede escribir con una plantilla aprobada. Dentro de esas 24 horas, el equipo contesta libre desde Conversaciones.
+- **Formato común:** categoría «Servicio público» (Utility), idioma Spanish (MEX), sin encabezado, pie «Consultia Salud Integral». Las variables se eligen con el selector de HighLevel (no se escriben a mano) y cada una lleva un ejemplo.
+- **Variables usadas:** `{{contact.first_name}}` (nombre), `{{calendar.name}}` (especialista), `{{appointment.only_start_date}}` (fecha), `{{appointment.only_start_time}}` (hora).
+
+| Plantilla | Estado (10 dic 2026) | Va en | Variables | Botón |
+|---|---|---|---|---|
+| `consultia_cita_confirmada` | Enviada, en revisión de Meta | Flujo 2, confirmación | nombre, especialista, fecha, hora | «Cómo llegar» (mapa) |
+| `consultia_recordatorio_dia_antes` | Enviada, en revisión de Meta | Flujo 2, un día antes | nombre, fecha, hora, especialista | Respuestas rápidas «Sí, ahí estaré» y «Necesito cambiarla» |
+| `consultia_recordatorio_hoy` | Enviada, en revisión de Meta | Flujo 2, dos horas antes | nombre, hora, especialista | «Cómo llegar» (mapa) |
+| `consultia_seguimiento_consulta` | Enviada, en revisión de Meta | Flujo 2, al terminar | nombre, especialista | — |
+| `consultia_resena` | Enviada, en revisión de Meta | Flujo 2, al día siguiente | nombre, especialista | «Dejar mi reseña» (Google) |
+| `consultia_cita_cancelada` | Enviada, en revisión de Meta | Flujo 3, cancelada | nombre, especialista | — |
+| `consultia_no_asistio` | Enviada, en revisión de Meta | Flujo 3, no llegó | nombre, especialista | — |
+| `consultia_recordatorio_revision` | Enviada, en revisión de Meta | Flujo 4 (los dos avisos) | nombre | — |
+| `consultia_solicitud_recibida` | Enviada, en revisión de Meta | Flujo 1, al recibir «Arma tu cita» | nombre | — |
+
+**Textos enviados:**
+
+- `consultia_recordatorio_dia_antes`: «Hola {{1}}, te recordamos tu cita de mañana {{2}} a las {{3}} con {{4}} en Consultia. ¿Nos confirmas si vienes? Si necesitas cambiarla, responde a este mensaje y te ayudamos.»
+- `consultia_recordatorio_hoy`: «Hola {{1}}, te esperamos hoy a las {{2}} con {{3}}. Estamos en Paseo Solares 228, Solares Residencial, Zapopan: la casa blanca con el letrero vertical «Cuida de ti». Si es tu primera vez, llega 10 minutos antes.»
+- `consultia_cita_confirmada`: el texto está en HighLevel (Configuración › WhatsApp › Plantillas).
+
+**Textos de las otras seis** (enviadas el 10 dic 2026, mismo formato común):
+
+- `consultia_seguimiento_consulta`: «Gracias por venir, {{1}}. Si te queda alguna duda sobre las indicaciones de {{2}}, escríbenos por aquí y te ayudamos.» Ejemplos: Ana · Dr. Ray Daniel López Hernández.
+- `consultia_resena`: «Hola {{1}}, ¿cómo te fue en tu consulta con {{2}}? Si quieres contarlo en Google, nos ayuda mucho a que más personas nos encuentren.» Botón «Visite el sitio web», texto «Dejar mi reseña», URL estática `search.google.com/local/writereview?placeid=ChIJ9by50ZepKIQRAzEM7ZW6ATk`.
+- `consultia_cita_cancelada`: «Hola {{1}}, tu cita con {{2}} quedó cancelada. Cuando quieras reagendar, responde a este mensaje y te ayudamos a encontrar otro horario.»
+- `consultia_no_asistio`: «Hola {{1}}, hoy te esperábamos en tu cita con {{2}}. ¿Quieres que te busquemos otro horario? Responde a este mensaje y te ayudamos.»
+- `consultia_recordatorio_revision`: «Hola {{1}}, se acerca la fecha de la revisión que te indicó tu especialista en Consultia. Responde a este mensaje y te apartamos un horario.»
+- `consultia_solicitud_recibida`: «Hola {{1}}, recibimos tu solicitud para agendar en Consultia. Te escribimos por aquí para darte horario. ¿Qué días y horas te acomodan mejor?»
+
+**Ojo:** Meta puede pasar `consultia_resena` y `consultia_recordatorio_revision` a la categoría Marketing. Si pasa, se aceptan igual (cuestan un poco más por mensaje y el paciente puede dejar de recibirlas); no hay que reescribirlas.
+
+**Cuando Meta apruebe:** en los flujos 1 a 4, cambiar cada paso de SMS por «Enviar WhatsApp» con su plantilla; en el flujo 2, agregar una rama para la respuesta «Necesito cambiarla» (aviso interno al equipo). Probar con un contacto propio que la fecha y la hora salgan en español.
 
 ---
 
@@ -260,22 +302,24 @@ El sitio anterior (WordPress con plantilla automática de Hostinger, 7 páginas)
 ## 11. Pendientes
 
 **De Consultia (Wendy):**
-- Conectar el número de WhatsApp Business o SMS a HighLevel (hoy solo salen correos).
+- Verificar la empresa en Meta (el número de WhatsApp ya está conectado; sin verificar, el límite es de 250 personas al día).
 - Horarios y duración reales de cada especialista.
 - Precios, formas de pago, factura y aseguradoras.
 - Razón social y RFC.
 - Política de cancelación, retrasos e inasistencias.
 - Confirmar horario oficial (sitio vs. Google) y si hay estacionamiento.
-- Un correo de envío con el dominio de Consultia.
 - Revisión legal de las tres páginas legales.
 - Reseñas de Google reales para el sitio (con permiso y nombre).
+
+**WhatsApp (Serenity):**
+- Cuando Meta apruebe las 9 plantillas (sección 7.6), cambiar los SMS de los flujos por WhatsApp. HighLevel no deja elegir plantillas en revisión.
 
 **Para lanzar en consultiasalud.com (Serenity):**
 - Publicar el sitio en el dominio, quitar `noindex` y poner el `robots.txt` definitivo.
 - Redirecciones 301 de las direcciones viejas.
 - Instalar Google Tag Manager, GA4 y píxel de Meta respetando el aviso de cookies (o quitarlos de la política).
 - Opcional: redirección de los 14 calendarios a la página de gracias.
-- Mensaje automático fuera de horario, cuando haya WhatsApp conectado.
+- Mensaje automático de WhatsApp fuera de horario (el número ya está conectado).
 - Corregir en la subcuenta el campo «sitio web», que dice consultiasaludintegral.com (el real es consultiasalud.com).
 
 **Decisiones propuestas a Wendy** (mapa del proceso de agendamiento): reserva directa salvo especialistas que pidan aprobar · pasar el WhatsApp actual a la API · sin anticipo al inicio · agenda hasta 30 días y mínimo 3 horas antes · mensaje automático fuera de horario · reseña a todos, una vez, al día siguiente · la recurrencia la define cada especialista · mensaje posconsulta por especialidad · titular y suplente en recepción · piloto con 2 o 3 especialistas durante dos semanas antes de abrir a los 14.
