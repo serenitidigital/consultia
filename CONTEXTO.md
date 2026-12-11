@@ -159,7 +159,7 @@ El sitio manda eventos a `dataLayer` (listos para Google Tag Manager). Los princ
 - Contenido: `ver_especialidad`, `ver_especialista`, `ver_seccion`, `ver_espacio`, `abrir_galeria`, `clic_ver_resenas`, `clic_dejar_resena`.
 - Cookies: `consent_update` (dice si la persona aceptó medición).
 
-**Aún no hay Google Analytics 4 ni píxel de Meta instalados.** La política de cookies ya los menciona como «solo si aceptas»: al instalarlos con GTM deben activarse solo con `consent_update` aceptado. Si no se van a usar, hay que quitarlos de la política.
+**Google Tag Manager instalado el 11 dic 2026** (contenedor `GTM-54KKQNHZ`, archivo `js/medicion.js`, incluido en todas las páginas). Tag Manager **no se descarga** hasta que la persona elige «Aceptar todas»; con «Solo necesarias» no carga nada. Usa el modo de consentimiento de Google (todo negado por defecto). El mismo archivo agrega los eventos genéricos `clic_whatsapp`, `clic_llamar` y `clic_como_llegar`. **Falta, dentro de Tag Manager:** crear las etiquetas de Google Analytics 4, Microsoft Clarity y píxel de Meta con estos eventos, y publicar el contenedor. Al agregar Clarity, sumarlo a la tabla de `cookies/index.html`. Nota: `tools/build_pages.py` de Serenity ya no es la fuente de las páginas; los HTML del repositorio se editan directo.
 
 ---
 
