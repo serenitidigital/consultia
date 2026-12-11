@@ -63,6 +63,8 @@
       delete box.dataset.loaded;
       tr(op.dataset.event || 'agenda_tipo', {pagina: location.pathname});
       cargar(box);
+      // En celular el calendario queda abajo de las opciones: se lleva al paciente hasta él
+      if(window.matchMedia('(max-width: 900px)').matches) box.scrollIntoView({behavior: 'smooth', block: 'start'});
     }));
   });
 
