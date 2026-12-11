@@ -1120,7 +1120,13 @@ a:hover>.go,button:hover>.go,a:hover .hc-txt+.go,.member:hover .go,.who:hover .g
 .agenda-elige[hidden]{display:none}
 .agenda-elige p{max-width:40ch;line-height:1.5}
 .agenda-box.is-elige{min-height:260px}
-@media (max-width:420px){.agenda-tipo-ops{grid-template-columns:1fr}}
+.agenda-seguro{background:var(--azul-noche);color:var(--crema);border-radius:var(--radius-lg);padding:20px 22px;display:grid;gap:10px;justify-items:start}
+.agenda-seguro-t{font-family:var(--serif);font-weight:700;font-size:21px;color:var(--blanco)}
+.agenda-seguro p{line-height:1.5;font-size:15.5px;max-width:60ch}
+.agenda-seguro strong{color:var(--blanco)}
+.agenda-seguro .btn-primary{background:var(--crema);color:var(--azul-noche);margin-top:4px}
+.agenda-seguro .btn-primary:hover{background:var(--blanco)}
+@media (max-width:420px){.agenda-tipo-ops{gap:8px}.agenda-tipo-op{padding:12px 14px;border-radius:16px}.agenda-tipo-op strong{font-size:16px}.agenda-tipo-op span{font-size:13.5px}}
 .agenda-spin{width:34px;height:34px;border-radius:50%;border:3px solid var(--salvia-claro);border-top-color:var(--salvia-oscuro);animation:ag-spin .9s linear infinite}
 @keyframes ag-spin{to{transform:rotate(360deg)}}
 @media (max-width:900px){
