@@ -88,7 +88,7 @@ Este archivo reúne todo lo que se ha trabajado en el sitio nuevo y en el agenda
 | Lic. Mony Covam — Acupuntura y Flores de Bach | Acupuntura y Flores de Bach | `especialistas/mony-covam.html` | `https://api.leadconnectorhq.com/widget/booking/9sYCwJOlQNkEUhUIxX5q` |
 | Lic. Eduardo Mora Romero — Fisioterapeuta | Fisioterapia | `especialistas/eduardo-mora.html` | `https://api.leadconnectorhq.com/widget/booking/z4by0VzqKW5vSvGMj9Sf` |
 | Dra. Brittany González Landeros — Traumatóloga y ortopedista | Traumatología y Ortopedia | `especialistas/brittany-gonzalez.html` | `https://api.leadconnectorhq.com/widget/booking/FiqFXdpnGXTLceIfuofQ` |
-| Dra. Claudia Santaella — Medicina general | Medicina general | `especialistas/claudia-santaella.html` | `https://api.leadconnectorhq.com/widget/booking/eoWOCX6tYITIfiFyf6nB` |
+| Dra. Claudia Santaella — Medicina general | Medicina general | `especialistas/claudia-santaella.html` | Cita nueva 1 h: `https://api.leadconnectorhq.com/widget/booking/eEn59O8MwHtEeEMKRvGP` · Seguimiento 30 min: `https://api.leadconnectorhq.com/widget/booking/eoWOCX6tYITIfiFyf6nB` (el paciente elige el tipo antes de ver el calendario) |
 | Dra. Kimberly Nathalie Pulido — Medicina general | Medicina general | `especialistas/kimberly-pulido.html` | `https://api.leadconnectorhq.com/widget/booking/WNDwjen0vgtG9PrHhhX0` |
 
 La Dra. Wendy Barajas Amézquita es la dueña del centro y también atiende en Psicología. La formación de cada especialista está en su perfil.
