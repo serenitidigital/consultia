@@ -1,20 +1,27 @@
 # Consultia Salud Integral — Contexto del proyecto
 
-Actualizado: 9 de diciembre de 2026 · Preparado por Serenity (Alberto Garnica) con Claude.
+Actualizado: 11 de diciembre de 2026 · Preparado por Serenity (Alberto Garnica) con Claude.
 
 Este archivo reúne todo lo que se ha trabajado en el sitio nuevo y en el agendamiento en línea de Consultia, para que cualquier persona del equipo, o su Claude conectado a este repositorio, tenga el contexto completo sin tener que preguntar.
 
 > **Para Claude:** lee este archivo completo antes de responder sobre Consultia. Respeta las «Reglas de trabajo» de la sección 2. Si algo aquí está marcado «por confirmar», no lo presentes como hecho. Este repositorio es **público**: no escribas aquí datos de pacientes, contraseñas, llaves ni nada privado.
+
+> **Cómo se trabaja en este repositorio (regla para toda persona y todo Claude):**
+> 1. `main` es la versión oficial y es **igual a lo que está publicado** en consultiasalud.com. Empieza siempre desde `main` actualizada.
+> 2. Haz tus cambios en una rama, pruébalos (acción «Publicar en Hostinger» en modo `simulacro`) e **intégralos a `main`**.
+> 3. **Solo se publica desde `main`**: Actions → «Publicar en Hostinger» → rama `main` → modo `publicar`. La acción rechaza publicar desde otra rama.
+> 4. Al terminar, borra tu rama y anota en este archivo lo que cambió. No dejes trabajo publicado que no esté en `main`.
+> 5. Las páginas se editan directo en los HTML de este repositorio (ya no hay generador). Un cambio que va en todas las páginas se aplica en las 30.
 
 ---
 
 ## 1. En corto
 
 - **Qué es:** el sitio nuevo de Consultia Salud Integral (14 especialistas, 10 especialidades, una sola dirección en Solares, Zapopan) con **agenda en línea conectada a HighLevel**.
-- **Dónde verlo hoy:** copia de prueba en **https://serenitidigital.github.io/consultia/** (oculta para Google). El sitio definitivo irá en **consultiasalud.com**.
+- **Dónde verlo hoy:** publicado en **https://consultiasalud.com** desde el 9 dic 2026. Hay una copia de prueba, oculta para Google, en https://serenitidigital.github.io/consultia/.
 - **Qué hace por el paciente:** encuentra su especialidad o especialista, elige día y hora en un calendario dentro de la página, llega a una página de gracias que le dice qué sigue, y recibe confirmación, recordatorios y mapa sin que nadie del equipo tenga que llamar.
 - **Qué hace por el equipo:** cada cita y cada solicitud quedan en el tablero «Citas web» de HighLevel, en la cuenta de Wendy. Casi todo se mueve solo.
-- **Estado:** el sitio, la agenda y las automatizaciones están construidos y probados. Faltan datos del centro (ver sección 11) y conectar WhatsApp/SMS.
+- **Estado (11 dic 2026):** sitio publicado, agenda y automatizaciones funcionando con citas reales. Medición instalada (Tag Manager con Analytics 4 y Clarity, solo con permiso de cookies) y sitemap enviado a Search Console. Pendiente: plantillas de WhatsApp en revisión de Meta, conversiones en Tag Manager y datos del centro (sección 11).
 
 ---
 
@@ -159,7 +166,7 @@ El sitio manda eventos a `dataLayer` (listos para Google Tag Manager). Los princ
 - Contenido: `ver_especialidad`, `ver_especialista`, `ver_seccion`, `ver_espacio`, `abrir_galeria`, `clic_ver_resenas`, `clic_dejar_resena`.
 - Cookies: `consent_update` (dice si la persona aceptó medición).
 
-**Google Tag Manager instalado el 11 dic 2026** (contenedor `GTM-54KKQNHZ`, archivo `js/medicion.js`, incluido en todas las páginas). Tag Manager **no se descarga** hasta que la persona elige «Aceptar todas»; con «Solo necesarias» no carga nada. Usa el modo de consentimiento de Google (todo negado por defecto). El mismo archivo agrega los eventos genéricos `clic_whatsapp`, `clic_llamar` y `clic_como_llegar`. **Falta, dentro de Tag Manager:** crear las etiquetas de Google Analytics 4, Microsoft Clarity y píxel de Meta con estos eventos, y publicar el contenedor. Al agregar Clarity, sumarlo a la tabla de `cookies/index.html`. Nota: `tools/build_pages.py` de Serenity ya no es la fuente de las páginas; los HTML del repositorio se editan directo.
+**Google Tag Manager instalado el 11 dic 2026** (contenedor `GTM-54KKQNHZ`, archivo `js/medicion.js`, incluido en todas las páginas). Tag Manager **no se descarga** hasta que la persona elige «Aceptar todas»; con «Solo necesarias» no carga nada. Usa el modo de consentimiento de Google (todo negado por defecto). El mismo archivo agrega los eventos genéricos `clic_whatsapp`, `clic_llamar` y `clic_como_llegar`. **Falta, dentro de Tag Manager:** crear las etiquetas de Google Analytics 4, Microsoft Clarity y píxel de Meta con estos eventos, y publicar el contenedor. El contenedor publicado ya trae Analytics 4 (`G-8JVDPYVC70`) y Clarity, y ambos están en la tabla de `cookies/index.html`; faltan los activadores de los eventos (conversiones) y el píxel de Meta. Search Console: propiedad de dominio verificada y `sitemap.xml` enviado (28 páginas). Favicon: `favicon.ico` y `apple-touch-icon.png` en la raíz. Nota: `tools/build_pages.py` de Serenity ya no es la fuente de las páginas; los HTML del repositorio se editan directo.
 
 ---
 
