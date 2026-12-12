@@ -54,6 +54,12 @@ jobs:
         with:
           ref: ${{ inputs.ref || '' }}
 
+      - name: Solo se publica desde main
+        if: ${{ inputs.modo == 'publicar' && github.ref != 'refs/heads/main' }}
+        run: |
+          echo "::error::Para publicar hay que lanzar esta acción desde la rama main. Integra primero tu rama a main. (El simulacro sí se puede correr desde cualquier rama.)"
+          exit 1
+
       - name: Armar versión de producción
         run: python3 deploy/preparar_produccion.py _produccion
 

@@ -1,20 +1,27 @@
 # Consultia Salud Integral — Contexto del proyecto
 
-Actualizado: 9 de diciembre de 2026 · Preparado por Serenity (Alberto Garnica) con Claude.
+Actualizado: 11 de diciembre de 2026 · Preparado por Serenity (Alberto Garnica) con Claude.
 
 Este archivo reúne todo lo que se ha trabajado en el sitio nuevo y en el agendamiento en línea de Consultia, para que cualquier persona del equipo, o su Claude conectado a este repositorio, tenga el contexto completo sin tener que preguntar.
 
 > **Para Claude:** lee este archivo completo antes de responder sobre Consultia. Respeta las «Reglas de trabajo» de la sección 2. Si algo aquí está marcado «por confirmar», no lo presentes como hecho. Este repositorio es **público**: no escribas aquí datos de pacientes, contraseñas, llaves ni nada privado.
+
+> **Cómo se trabaja en este repositorio (regla para toda persona y todo Claude):**
+> 1. `main` es la versión oficial y es **igual a lo que está publicado** en consultiasalud.com. Empieza siempre desde `main` actualizada.
+> 2. Haz tus cambios en una rama, pruébalos (acción «Publicar en Hostinger» en modo `simulacro`) e **intégralos a `main`**.
+> 3. **Solo se publica desde `main`**: Actions → «Publicar en Hostinger» → rama `main` → modo `publicar`. La acción rechaza publicar desde otra rama.
+> 4. Al terminar, borra tu rama y anota en este archivo lo que cambió. No dejes trabajo publicado que no esté en `main`.
+> 5. Las páginas se editan directo en los HTML de este repositorio (ya no hay generador). Un cambio que va en todas las páginas se aplica en las 30.
 
 ---
 
 ## 1. En corto
 
 - **Qué es:** el sitio nuevo de Consultia Salud Integral (14 especialistas, 10 especialidades, una sola dirección en Solares, Zapopan) con **agenda en línea conectada a HighLevel**.
-- **Dónde verlo hoy:** copia de prueba en **https://serenitidigital.github.io/consultia/** (oculta para Google). El sitio definitivo irá en **consultiasalud.com**.
+- **Dónde verlo hoy:** publicado en **https://consultiasalud.com** desde el 9 dic 2026. Hay una copia de prueba, oculta para Google, en https://serenitidigital.github.io/consultia/.
 - **Qué hace por el paciente:** encuentra su especialidad o especialista, elige día y hora en un calendario dentro de la página, llega a una página de gracias que le dice qué sigue, y recibe confirmación, recordatorios y mapa sin que nadie del equipo tenga que llamar.
 - **Qué hace por el equipo:** cada cita y cada solicitud quedan en el tablero «Citas web» de HighLevel, en la cuenta de Wendy. Casi todo se mueve solo.
-- **Estado:** el sitio, la agenda y las automatizaciones están construidos y probados. Faltan datos del centro (ver sección 11) y conectar WhatsApp/SMS.
+- **Estado (11 dic 2026):** sitio publicado, agenda y automatizaciones funcionando con citas reales. Medición instalada (Tag Manager con Analytics 4 y Clarity, solo con permiso de cookies) y sitemap enviado a Search Console. Las 9 plantillas de WhatsApp están aprobadas por Meta y puestas en los flujos 1 a 4 en lugar de los SMS. Pendiente: prueba real de WhatsApp con un número propio y datos del centro (sección 11).
 
 ---
 
@@ -74,14 +81,14 @@ Este archivo reúne todo lo que se ha trabajado en el sitio nuevo y en el agenda
 | Mtra. Laura Zanatta — Psicóloga y psicoterapeuta | Psicología | `especialistas/laura-zanatta.html` | `https://api.leadconnectorhq.com/widget/booking/k5JcnjXTmcRl48jMWehk` |
 | Lic. Tania Serrano Chávez — Psicóloga clínica | Psicología | `especialistas/tania-serrano.html` | `https://api.leadconnectorhq.com/widget/booking/PorDcx5h7Z7LsQGE9ndu` |
 | Dr. Ray Daniel López Hernández — Pediatra y neonatólogo | Pediatría | `especialistas/ray-lopez.html` | `https://api.leadconnectorhq.com/widget/booking/vTKVsHQSGCHizFhwF3Yp` |
-| Dr. Marcos Francisco Ávila Pérez — Alergólogo e inmunólogo clínico | Alergología e Inmunología | `especialistas/marcos-avila.html` | `https://api.leadconnectorhq.com/widget/booking/V9wdKxK9aefHmAkpIiMB` |
-| Dra. Karina Osornio de la Torre — Odontóloga, ortodoncista y ortopedista | Dental | `especialistas/karina-osornio.html` | `https://api.leadconnectorhq.com/widget/booking/PqcZYpOKCzcfKtH2Nd6h` |
+| Dr. Marcos Francisco Ávila Pérez — Alergólogo e inmunólogo clínico | Alergología e Inmunología | `especialistas/marcos-avila.html` | Vacuna 30 min: `https://api.leadconnectorhq.com/widget/booking/V9wdKxK9aefHmAkpIiMB` · Prueba inicial 1 h: `https://api.leadconnectorhq.com/widget/booking/t0A7DOaA6l4uCbyCNjf4` (el paciente elige el tipo antes de ver el calendario) |
+| Dra. Karina Osornio de la Torre — Odontóloga, ortodoncista y ortopedista | Dental | `especialistas/karina-osornio.html` | El paciente elige servicio antes del calendario (https://api.leadconnectorhq.com/widget/booking/…): Consulta inicial: `PqcZYpOKCzcfKtH2Nd6h` · Consulta mensual: `PsqZkiG9tkM3szGFJIp0` · Limpieza dental: `YG0mvAW08tsrJvF88QOJ` · Recoger retenedores: `Fy0fwCbMCuUmrdHWfNuo` · Colocación de brackets: `5uNMuXVWAb7LhNAQ5PHM` · Caries: `5tNRZ8TlwDXqg6ihKLDP` · Blanqueamiento: `sdQ66DiMzKbzAJIpnJIn` · Prótesis dental: `dLSuAAqYH8TL2C2BW0bF`. «Recoger retenedores» es calendario sin responsable (no bloquea a la doctora). Letrero de aseguradora (sin número ni enlace, por decisión de Wendy): por seguro se llama a la aseguradora; las citas web son con costo. |
 | Dr. Carlos A. Pérez Castellanos — Ginecólogo y obstetra | Ginecología | `especialistas/carlos-perez.html` | `https://api.leadconnectorhq.com/widget/booking/T1rGhhCebqLyhb3MkxHv` |
 | Mtra. Erika Bibiana Pelayo Verdín — Nutrióloga clínica | Nutrición clínica | `especialistas/erika-pelayo.html` | `https://api.leadconnectorhq.com/widget/booking/BAhaDLzGEqivXYRxrrQQ` |
 | Lic. Mony Covam — Acupuntura y Flores de Bach | Acupuntura y Flores de Bach | `especialistas/mony-covam.html` | `https://api.leadconnectorhq.com/widget/booking/9sYCwJOlQNkEUhUIxX5q` |
 | Lic. Eduardo Mora Romero — Fisioterapeuta | Fisioterapia | `especialistas/eduardo-mora.html` | `https://api.leadconnectorhq.com/widget/booking/z4by0VzqKW5vSvGMj9Sf` |
 | Dra. Brittany González Landeros — Traumatóloga y ortopedista | Traumatología y Ortopedia | `especialistas/brittany-gonzalez.html` | `https://api.leadconnectorhq.com/widget/booking/FiqFXdpnGXTLceIfuofQ` |
-| Dra. Claudia Santaella — Medicina general | Medicina general | `especialistas/claudia-santaella.html` | `https://api.leadconnectorhq.com/widget/booking/eoWOCX6tYITIfiFyf6nB` |
+| Dra. Claudia Santaella — Medicina general | Medicina general | `especialistas/claudia-santaella.html` | Cita nueva 1 h: `https://api.leadconnectorhq.com/widget/booking/eEn59O8MwHtEeEMKRvGP` · Seguimiento 30 min: `https://api.leadconnectorhq.com/widget/booking/eoWOCX6tYITIfiFyf6nB` (el paciente elige el tipo antes de ver el calendario) |
 | Dra. Kimberly Nathalie Pulido — Medicina general | Medicina general | `especialistas/kimberly-pulido.html` | `https://api.leadconnectorhq.com/widget/booking/WNDwjen0vgtG9PrHhhX0` |
 
 La Dra. Wendy Barajas Amézquita es la dueña del centro y también atiende en Psicología. La formación de cada especialista está en su perfil.
@@ -139,6 +146,8 @@ CONTEXTO.md                Este archivo
 
 **Importante:** las páginas de especialidad, perfiles, gracias y legales se generan con un script que tiene Serenity (`build_pages.py`, con los textos en `data.json` y `legales.py`). Si alguien edita a mano una de esas páginas aquí, hay que avisarle a Alberto para pasar el mismo cambio al generador; si no, la siguiente vez que se generen se pierde. El inicio (`index.html`) sí se edita directamente.
 
+**Fotos de consultorios:** cada especialidad usa `img/consultorios/<esp>.webp` (768×1024), su miniatura `img/tour/<esp>-t.webp` (112×112) y la imagen para compartir `img/og/esp-<esp>.jpg` (1200×630). **Al cambiar una foto, ponle un nombre nuevo** (p. ej. `medicina-2026.webp`) y actualiza las rutas en `index.html` y en la página de la especialidad: el servidor y la CDN de Hostinger guardan las imágenes 30 días, así que reemplazar el archivo con el mismo nombre no se ve. 12 dic 2026: Medicina general usa la foto real del consultorio de pared verde que mandó Wendy (`medicina-2026`).
+
 ### 5.4 Cómo se publica
 
 - Esta copia vive en GitHub Pages: cada cambio que se sube a la rama `main` se publica solo en 1 o 2 minutos en https://serenitidigital.github.io/consultia/.
@@ -147,6 +156,7 @@ CONTEXTO.md                Este archivo
 - Antes de subir, `deploy/preparar_produccion.py` arma una copia aparte (`_produccion/`) sin tocar el repositorio: quita el `noindex` (salvo gracias y 404), cambia las direcciones a su forma limpia (`/especialidades/psicologia`, sin `.html` ni diagonal final) en canonical, datos estructurados y sitemap, pone el `robots.txt` definitivo (`deploy/robots.txt`, solo bloquea `/gracias/`) y el `.htaccess` (`deploy/htaccess`), y deja fuera `originales/`, `CONTEXTO.md` y `README.md`. Así la copia de GitHub Pages sigue oculta y no se editan a mano las páginas del generador.
 - `deploy/htaccess`: HTTPS y sin «www» obligatorios, direcciones limpias, página 404, compresión, caché del navegador, cabeceras de seguridad y redirecciones 301 de las direcciones viejas del WordPress. **Las redirecciones viejas son una estimación**: confirmar las direcciones exactas con el respaldo del WordPress y ajustarlas ahí.
 - Si Serenity cambia la forma de las direcciones en `build_pages.py`, revisar también `deploy/preparar_produccion.py`.
+- **DNS del dominio (Hostinger › Dominios › consultiasalud.com › DNS). No borrar estos registros:** ALIAS `@` → `consultiasalud.com.cdn.hstgr.net` y CNAME `www` → `www.consultiasalud.com.cdn.hstgr.net` (CDN de Hostinger; sin ellos el sitio deja de abrir). El 10 dic 2026, al pasar el correo a Google, se borraron por error y el sitio se cayó; se repusieron el 11 dic. Los registros de correo correctos son los de Google (MX `smtp.google.com`, SPF, DMARC y verificación) y los de `mail` para HighLevel; los MX, DKIM y autodiscover de Hostinger ya no van. **No usar «Restablecer» en el historial de DNS**: regresa también el correo viejo.
 
 ### 5.5 Medición
 
@@ -158,9 +168,11 @@ El sitio manda eventos a `dataLayer` (listos para Google Tag Manager). Los princ
 - Contenido: `ver_especialidad`, `ver_especialista`, `ver_seccion`, `ver_espacio`, `abrir_galeria`, `clic_ver_resenas`, `clic_dejar_resena`.
 - Cookies: `consent_update` (dice si la persona aceptó medición).
 
-**Aún no hay Google Analytics 4 ni píxel de Meta instalados.** La política de cookies ya los menciona como «solo si aceptas»: al instalarlos con GTM deben activarse solo con `consent_update` aceptado. Si no se van a usar, hay que quitarlos de la política.
+**Google Tag Manager instalado el 11 dic 2026** (contenedor `GTM-54KKQNHZ`, archivo `js/medicion.js`, incluido en todas las páginas). Tag Manager **no se descarga** hasta que la persona elige «Aceptar todas»; con «Solo necesarias» no carga nada. Usa el modo de consentimiento de Google (todo negado por defecto). El mismo archivo agrega los eventos genéricos `clic_whatsapp`, `clic_llamar` y `clic_como_llegar`. **Falta, dentro de Tag Manager:** crear las etiquetas de Google Analytics 4, Microsoft Clarity y píxel de Meta con estos eventos, y publicar el contenedor. El contenedor publicado ya trae Analytics 4 (`G-8JVDPYVC70`) y Clarity, y ambos están en la tabla de `cookies/index.html`; **decisión del 11 dic 2026: no se configuran conversiones ni píxel de Meta** (Consultia no hará publicidad por ahora), y el píxel se quitó de la política de cookies. Si después hacen anuncios: crear los activadores de los eventos en Tag Manager, instalar el píxel y volver a mencionarlo en la política. Search Console: propiedad de dominio verificada y `sitemap.xml` enviado (28 páginas). Favicon: `favicon.ico` y `apple-touch-icon.png` en la raíz. Nota: `tools/build_pages.py` de Serenity ya no es la fuente de las páginas; los HTML del repositorio se editan directo.
 
 ---
+
+**Textos más cortos (12 dic 2026, a pedido de Wendy):** el sitio debe dejar ver rápido quiénes son los especialistas y cómo agendar. Se quitaron de la portada la sección «Así funciona», la tabla comparativa, la cita larga de «Nosotros», los textos largos de cada consultorio, las frases «Toca…» y las notas «por confirmar» de preguntas frecuentes; el equipo se titula «Nuestros 14 especialistas». En perfiles se quitaron las filas «Modalidad» y «Precio y duración» (decían «por confirmar»). No volver a meter texto de relleno.
 
 ## 6. Cómo agenda un paciente
 
@@ -218,7 +230,9 @@ Lo único manual: revisar «Nueva solicitud», escribirle al paciente, pasar la 
 3. **«3 · Cita cancelada o no llegó»**: si se cancela → SMS para reagendar y tarjeta a «Cancelada»; si no llegó → etiqueta «no llegó», SMS y tarjeta a «No llegó». Saca al paciente del flujo 2. Envía entre 8:00 y 21:00.
 4. **«4 · Recordatorio de revisión (recurrencia)»**: 7 días antes de la fecha en `consultia_proxima_revision` → SMS y correo → si no agenda, 3 días después otro SMS y aviso interno a Wendy. Envía de 10:00 a 20:00, lunes a sábado.
 
-**Hoy solo salen los correos.** Los SMS y WhatsApp ya están escritos en los flujos y empiezan a salir cuando se conecte el número de WhatsApp Business o SMS de Consultia.
+**Remitente de los correos:** los 4 flujos y cada paso de correo salen de «Consultia Salud Integral» <contacto@consultiasalud.com>, con el dominio de envío mail.consultiasalud.com ya configurado en HighLevel. Los avisos internos (flujos 1 y 4) le llegan a Wendy con copia a contacto@consultiasalud.com.
+
+**Mensajes al paciente:** los correos ya salen. Los mensajes al celular están escritos en los flujos como SMS; el plan es cambiarlos por las plantillas de WhatsApp de la sección 7.6 en cuanto Meta las apruebe.
 
 ### 7.5 Cómo se conecta el sitio con HighLevel
 
@@ -226,6 +240,45 @@ Lo único manual: revisar «Nueva solicitud», escribirle al paciente, pasar la 
 - **Paso a la página de gracias:** al confirmar, el calendario avisa a la página con `['msgsndr-booking-complete', {fingerprint, calendarId}]` (solo trae el calendario, no la fecha ni la hora). `js/agenda.js` lleva a `gracias/index.html?c=<calendarId>` y `js/gracias.js` muestra al especialista correcto.
 - **«Arma tu cita»:** el inicio manda un POST JSON al webhook del flujo 1: `https://services.leadconnectorhq.com/hooks/PpD0xM1u84bbss6eUmo4/webhook-trigger/7ac4f461-44b9-4fb1-bbf4-1eae079f25f9`, con nombre, teléfono, especialidad, para quién, cuándo, mensaje, página de origen y el consentimiento con fecha y hora.
 - **Opcional al lanzar:** configurar en los 14 calendarios que al terminar redirijan a `https://consultiasalud.com/gracias/?e=<id del especialista>`, para que también quien agenda con el enlace directo vea la página de gracias.
+
+### 7.6 WhatsApp (plantillas)
+
+- **Número:** +52 81 3994 0082, conectado a HighLevel por la API oficial (Configuración › WhatsApp), con el nombre visible «Consultia Salud Integral». Cuenta aprobada; **la empresa aún no está verificada en Meta**.
+- **Límite:** sin verificar, Meta deja iniciar conversación con hasta **250 personas distintas al día**. Alcanza para hoy; verificar la empresa en Meta (Business Manager › Centro de seguridad) sube el límite a 2,000. Las respuestas a pacientes que escribieron primero no cuentan.
+- **Regla de Meta:** fuera de las 24 horas desde el último mensaje del paciente, solo se le puede escribir con una plantilla aprobada. Dentro de esas 24 horas, el equipo contesta libre desde Conversaciones.
+- **Formato común:** categoría «Servicio público» (Utility), idioma Spanish (MEX), sin encabezado, pie «Consultia Salud Integral». Las variables se eligen con el selector de HighLevel (no se escriben a mano) y cada una lleva un ejemplo.
+- **Variables usadas:** `{{contact.first_name}}` (nombre), `{{calendar.name}}` (especialista), `{{appointment.only_start_date}}` (fecha), `{{appointment.only_start_time}}` (hora).
+
+| Plantilla | Estado (10 dic 2026) | Va en | Variables | Botón |
+|---|---|---|---|---|
+| `consultia_cita_confirmada` | Aprobada por Meta y activa en su flujo (11 dic 2026) | Flujo 2, confirmación | nombre, especialista, fecha, hora | «Cómo llegar» (mapa) |
+| `consultia_recordatorio_dia_antes` | Aprobada por Meta y activa en su flujo (11 dic 2026) | Flujo 2, un día antes | nombre, fecha, hora, especialista | Respuestas rápidas «Sí, ahí estaré» y «Necesito cambiarla» |
+| `consultia_recordatorio_hoy` | Aprobada por Meta y activa en su flujo (11 dic 2026) | Flujo 2, dos horas antes | nombre, hora, especialista | «Cómo llegar» (mapa) |
+| `consultia_seguimiento_consulta` | Aprobada por Meta y activa en su flujo (11 dic 2026) | Flujo 2, al terminar | nombre, especialista | — |
+| `consultia_resena` | Aprobada por Meta y activa en su flujo (11 dic 2026) | Flujo 2, al día siguiente | nombre, especialista | «Dejar mi reseña» (Google) |
+| `consultia_cita_cancelada` | Aprobada por Meta y activa en su flujo (11 dic 2026) | Flujo 3, cancelada | nombre, especialista | — |
+| `consultia_no_asistio` | Aprobada por Meta y activa en su flujo (11 dic 2026) | Flujo 3, no llegó | nombre, especialista | — |
+| `consultia_recordatorio_revision` | Aprobada por Meta y activa en su flujo (11 dic 2026) | Flujo 4 (los dos avisos) | nombre | — |
+| `consultia_solicitud_recibida` | Aprobada por Meta y activa en su flujo (11 dic 2026) | Flujo 1, al recibir «Arma tu cita» | nombre | — |
+
+**Textos enviados:**
+
+- `consultia_recordatorio_dia_antes`: «Hola {{1}}, te recordamos tu cita de mañana {{2}} a las {{3}} con {{4}} en Consultia. ¿Nos confirmas si vienes? Si necesitas cambiarla, responde a este mensaje y te ayudamos.»
+- `consultia_recordatorio_hoy`: «Hola {{1}}, te esperamos hoy a las {{2}} con {{3}}. Estamos en Paseo Solares 228, Solares Residencial, Zapopan: la casa blanca con el letrero vertical «Cuida de ti». Si es tu primera vez, llega 10 minutos antes.»
+- `consultia_cita_confirmada`: el texto está en HighLevel (Configuración › WhatsApp › Plantillas).
+
+**Textos de las otras seis** (enviadas el 10 dic 2026, mismo formato común):
+
+- `consultia_seguimiento_consulta`: «Gracias por venir, {{1}}. Si te queda alguna duda sobre las indicaciones de {{2}}, escríbenos por aquí y te ayudamos.» Ejemplos: Ana · Dr. Ray Daniel López Hernández.
+- `consultia_resena`: «Hola {{1}}, ¿cómo te fue en tu consulta con {{2}}? Si quieres contarlo en Google, nos ayuda mucho a que más personas nos encuentren.» Botón «Visite el sitio web», texto «Dejar mi reseña», URL estática `search.google.com/local/writereview?placeid=ChIJ9by50ZepKIQRAzEM7ZW6ATk`.
+- `consultia_cita_cancelada`: «Hola {{1}}, tu cita con {{2}} quedó cancelada. Cuando quieras reagendar, responde a este mensaje y te ayudamos a encontrar otro horario.»
+- `consultia_no_asistio`: «Hola {{1}}, hoy te esperábamos en tu cita con {{2}}. ¿Quieres que te busquemos otro horario? Responde a este mensaje y te ayudamos.»
+- `consultia_recordatorio_revision`: «Hola {{1}}, se acerca la fecha de la revisión que te indicó tu especialista en Consultia. Responde a este mensaje y te apartamos un horario.»
+- `consultia_solicitud_recibida`: «Hola {{1}}, recibimos tu solicitud para agendar en Consultia. Te escribimos por aquí para darte horario. ¿Qué días y horas te acomodan mejor?»
+
+**Ojo:** Meta puede pasar `consultia_resena` y `consultia_recordatorio_revision` a la categoría Marketing. Si pasa, se aceptan igual (cuestan un poco más por mensaje y el paciente puede dejar de recibirlas); no hay que reescribirlas.
+
+**Cuando Meta apruebe:** en los flujos 1 a 4, cambiar cada paso de SMS por «Enviar WhatsApp» con su plantilla; en el flujo 2, agregar una rama para la respuesta «Necesito cambiarla» (aviso interno al equipo). Probar con un contacto propio que la fecha y la hora salgan en español.
 
 ---
 
@@ -260,22 +313,24 @@ El sitio anterior (WordPress con plantilla automática de Hostinger, 7 páginas)
 ## 11. Pendientes
 
 **De Consultia (Wendy):**
-- Conectar el número de WhatsApp Business o SMS a HighLevel (hoy solo salen correos).
+- Verificar la empresa en Meta (el número de WhatsApp ya está conectado; sin verificar, el límite es de 250 personas al día).
 - Horarios y duración reales de cada especialista.
 - Precios, formas de pago, factura y aseguradoras.
 - Razón social y RFC.
 - Política de cancelación, retrasos e inasistencias.
 - Confirmar horario oficial (sitio vs. Google) y si hay estacionamiento.
-- Un correo de envío con el dominio de Consultia.
 - Revisión legal de las tres páginas legales.
 - Reseñas de Google reales para el sitio (con permiso y nombre).
+
+**WhatsApp (Serenity):**
+- Cuando Meta apruebe las 9 plantillas (sección 7.6), cambiar los SMS de los flujos por WhatsApp. HighLevel no deja elegir plantillas en revisión.
 
 **Para lanzar en consultiasalud.com (Serenity):**
 - Publicar el sitio en el dominio, quitar `noindex` y poner el `robots.txt` definitivo.
 - Redirecciones 301 de las direcciones viejas.
 - Instalar Google Tag Manager, GA4 y píxel de Meta respetando el aviso de cookies (o quitarlos de la política).
 - Opcional: redirección de los 14 calendarios a la página de gracias.
-- Mensaje automático fuera de horario, cuando haya WhatsApp conectado.
+- Mensaje automático de WhatsApp fuera de horario (el número ya está conectado).
 - Corregir en la subcuenta el campo «sitio web», que dice consultiasaludintegral.com (el real es consultiasalud.com).
 
 **Decisiones propuestas a Wendy** (mapa del proceso de agendamiento): reserva directa salvo especialistas que pidan aprobar · pasar el WhatsApp actual a la API · sin anticipo al inicio · agenda hasta 30 días y mínimo 3 horas antes · mensaje automático fuera de horario · reseña a todos, una vez, al día siguiente · la recurrencia la define cada especialista · mensaje posconsulta por especialidad · titular y suplente en recepción · piloto con 2 o 3 especialistas durante dos semanas antes de abrir a los 14.
