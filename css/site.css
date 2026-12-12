@@ -489,7 +489,7 @@ a.area:hover .area-go svg{stroke:var(--azul)}
 /* ---------- v4: base de UX ---------- */
 .skip{position:absolute;left:12px;top:-80px;z-index:200;background:var(--azul);color:var(--crema);padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:600}
 .skip:focus{top:12px}
-section[id]{scroll-margin-top:84px}
+section[id],#teamFilter{scroll-margin-top:84px}
 .nav a[aria-current="true"]{border-color:var(--azul);color:var(--azul)}
 .tbd{display:inline-flex;align-items:center;gap:6px;background:var(--arena);border-radius:999px;padding:4px 10px;font-size:12.5px;color:var(--gris);font-family:var(--sans);font-weight:500;line-height:1.3;vertical-align:middle}
 .tbd::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--salvia);flex:none}
