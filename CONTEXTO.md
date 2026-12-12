@@ -21,7 +21,7 @@ Este archivo reúne todo lo que se ha trabajado en el sitio nuevo y en el agenda
 - **Dónde verlo hoy:** publicado en **https://consultiasalud.com** desde el 9 dic 2026. Hay una copia de prueba, oculta para Google, en https://serenitidigital.github.io/consultia/.
 - **Qué hace por el paciente:** encuentra su especialidad o especialista, elige día y hora en un calendario dentro de la página, llega a una página de gracias que le dice qué sigue, y recibe confirmación, recordatorios y mapa sin que nadie del equipo tenga que llamar.
 - **Qué hace por el equipo:** cada cita y cada solicitud quedan en el tablero «Citas web» de HighLevel, en la cuenta de Wendy. Casi todo se mueve solo.
-- **Estado (11 dic 2026):** sitio publicado, agenda y automatizaciones funcionando con citas reales. Medición instalada (Tag Manager con Analytics 4 y Clarity, solo con permiso de cookies) y sitemap enviado a Search Console. Pendiente: plantillas de WhatsApp en revisión de Meta, conversiones en Tag Manager y datos del centro (sección 11).
+- **Estado (11 dic 2026):** sitio publicado, agenda y automatizaciones funcionando con citas reales. Medición instalada (Tag Manager con Analytics 4 y Clarity, solo con permiso de cookies) y sitemap enviado a Search Console. Las 9 plantillas de WhatsApp están aprobadas por Meta y puestas en los flujos 1 a 4 en lugar de los SMS. Pendiente: prueba real de WhatsApp con un número propio y datos del centro (sección 11).
 
 ---
 
@@ -247,15 +247,15 @@ Lo único manual: revisar «Nueva solicitud», escribirle al paciente, pasar la 
 
 | Plantilla | Estado (10 dic 2026) | Va en | Variables | Botón |
 |---|---|---|---|---|
-| `consultia_cita_confirmada` | Enviada, en revisión de Meta | Flujo 2, confirmación | nombre, especialista, fecha, hora | «Cómo llegar» (mapa) |
-| `consultia_recordatorio_dia_antes` | Enviada, en revisión de Meta | Flujo 2, un día antes | nombre, fecha, hora, especialista | Respuestas rápidas «Sí, ahí estaré» y «Necesito cambiarla» |
-| `consultia_recordatorio_hoy` | Enviada, en revisión de Meta | Flujo 2, dos horas antes | nombre, hora, especialista | «Cómo llegar» (mapa) |
-| `consultia_seguimiento_consulta` | Enviada, en revisión de Meta | Flujo 2, al terminar | nombre, especialista | — |
-| `consultia_resena` | Enviada, en revisión de Meta | Flujo 2, al día siguiente | nombre, especialista | «Dejar mi reseña» (Google) |
-| `consultia_cita_cancelada` | Enviada, en revisión de Meta | Flujo 3, cancelada | nombre, especialista | — |
-| `consultia_no_asistio` | Enviada, en revisión de Meta | Flujo 3, no llegó | nombre, especialista | — |
-| `consultia_recordatorio_revision` | Enviada, en revisión de Meta | Flujo 4 (los dos avisos) | nombre | — |
-| `consultia_solicitud_recibida` | Enviada, en revisión de Meta | Flujo 1, al recibir «Arma tu cita» | nombre | — |
+| `consultia_cita_confirmada` | Aprobada por Meta y activa en su flujo (11 dic 2026) | Flujo 2, confirmación | nombre, especialista, fecha, hora | «Cómo llegar» (mapa) |
+| `consultia_recordatorio_dia_antes` | Aprobada por Meta y activa en su flujo (11 dic 2026) | Flujo 2, un día antes | nombre, fecha, hora, especialista | Respuestas rápidas «Sí, ahí estaré» y «Necesito cambiarla» |
+| `consultia_recordatorio_hoy` | Aprobada por Meta y activa en su flujo (11 dic 2026) | Flujo 2, dos horas antes | nombre, hora, especialista | «Cómo llegar» (mapa) |
+| `consultia_seguimiento_consulta` | Aprobada por Meta y activa en su flujo (11 dic 2026) | Flujo 2, al terminar | nombre, especialista | — |
+| `consultia_resena` | Aprobada por Meta y activa en su flujo (11 dic 2026) | Flujo 2, al día siguiente | nombre, especialista | «Dejar mi reseña» (Google) |
+| `consultia_cita_cancelada` | Aprobada por Meta y activa en su flujo (11 dic 2026) | Flujo 3, cancelada | nombre, especialista | — |
+| `consultia_no_asistio` | Aprobada por Meta y activa en su flujo (11 dic 2026) | Flujo 3, no llegó | nombre, especialista | — |
+| `consultia_recordatorio_revision` | Aprobada por Meta y activa en su flujo (11 dic 2026) | Flujo 4 (los dos avisos) | nombre | — |
+| `consultia_solicitud_recibida` | Aprobada por Meta y activa en su flujo (11 dic 2026) | Flujo 1, al recibir «Arma tu cita» | nombre | — |
 
 **Textos enviados:**
 
