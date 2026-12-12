@@ -37,11 +37,11 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script src="js/medicion.js?v=20261212"></script>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">Saltar al contenido</a>
 
 <!-- ============ HEADER ============ -->
-<header class="site-header" id="top">
+<header class="site-header">
   <div class="wrap header-row">
     <a class="brand" href="#top" aria-label="Consultia Salud Integral, inicio">
       <!-- Wordmark provisional: se sustituye por el logo vectorial oficial -->
@@ -1453,6 +1453,12 @@ window.addEventListener('scroll', () => {
   header.classList.toggle('scrolled', window.scrollY > 10);
   toTop.classList.toggle('show', window.scrollY > 900);
 }, {passive:true});
+/* Inicio y logo: siempre al principio de la portada (el encabezado es sticky y el ancla sola no hacía scroll) */
+document.querySelectorAll('a[href="#top"]').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault(); closeMenu();
+  window.scrollTo({top:0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  if(location.hash) history.replaceState(null, '', location.pathname + location.search);
+}));
 toTop.addEventListener('click', () => { window.scrollTo({top:0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); document.querySelector('.brand').focus(); });
 (function activeNav(){
   if(!('IntersectionObserver' in window)) return;
