@@ -33,6 +33,8 @@ EXCLUIR = {".git", ".github", "deploy", "_produccion", "originales",
            "CONTEXTO.md", "README.md", ".nojekyll", "robots.txt", ".DS_Store"}
 # Páginas que se quedan fuera de Google aunque el sitio sí se indexe.
 SIGUEN_NOINDEX = {"gracias/index.html", "404.html"}
+# Scripts de mantenimiento (p. ej. actualizar_resenas.py): no van al servidor.
+EXCLUIR.add("scripts")
 
 NOINDEX = re.compile(r'\s*<meta name="robots" content="noindex,\s*nofollow">')
 LIMPIA = re.compile(re.escape(DOMINIO) + r"/(especialidades|especialistas)/([a-z0-9-]+)/")

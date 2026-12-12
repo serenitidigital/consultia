@@ -1,0 +1,70 @@
+# Mantiene al día la calificación y el número de reseñas de Google en la portada.
+#
+# Todos los días a las 7:00 (hora de Guadalajara) pregunta a Google Places API
+# cuántas reseñas tiene Consultia Salud Integral. Si el número o la calificación
+# cambiaron, actualiza index.html en main y publica el sitio en Hostinger.
+# Si no cambió nada, no publica.
+#
+# Necesita el secreto GOOGLE_PLACES_API_KEY (Settings > Secrets and variables > Actions),
+# además de los secretos HOSTINGER_* que ya usa «Publicar en Hostinger».
+# También se puede lanzar a mano: Actions > «Actualizar reseñas de Google» > Run workflow.
+
+name: Actualizar reseñas de Google
+
+on:
+  schedule:
+    - cron: "0 13 * * *"   # 13:00 UTC = 7:00 en Guadalajara
+  workflow_dispatch:
+
+concurrency:
+  group: resenas
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      cambio: ${{ steps.google.outputs.cambio }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Preguntar a Google
+        id: google
+        env:
+          GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
+          # Cambiar a "si" solo cuando se apruebe mostrar reseñas textuales con nombre.
+          CON_RESENAS: "no"
+        run: |
+          if [ -z "$GOOGLE_PLACES_API_KEY" ]; then
+            echo "::warning::Falta el secreto GOOGLE_PLACES_API_KEY. No se revisaron las reseñas."
+            echo "cambio=no" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          extra=""; [ "$CON_RESENAS" = "si" ] && extra="--con-resenas"
+          python3 scripts/actualizar_resenas.py $extra | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Guardar el cambio en main
+        if: steps.google.outputs.cambio == 'si'
+        env:
+          TOTAL: ${{ steps.google.outputs.total }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Reseñas de Google: $TOTAL (actualización automática)"
+          git push origin HEAD:main
+
+  publicar:
+    needs: revisar
+    if: needs.revisar.outputs.cambio == 'si'
+    uses: ./.github/workflows/desplegar-hostinger.yml
+    with:
+      modo: publicar
+      borrar_sobrantes: false
+      ref: main
+    secrets: inherit

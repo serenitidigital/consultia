@@ -24,6 +24,19 @@ on:
         description: "Borrar del servidor lo que no es del sitio nuevo (p. ej. el WordPress). Solo después de respaldarlo."
         type: boolean
         default: false
+  # También la llama «Actualizar reseñas de Google» cuando cambia el número de reseñas.
+  workflow_call:
+    inputs:
+      modo:
+        type: string
+        default: simulacro
+      borrar_sobrantes:
+        type: boolean
+        default: false
+      ref:
+        description: "Rama o commit a publicar (vacío = el del disparo)"
+        type: string
+        default: ""
 
 concurrency:
   group: hostinger
@@ -38,6 +51,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || '' }}
 
       - name: Solo se publica desde main
         if: ${{ inputs.modo == 'publicar' && github.ref != 'refs/heads/main' }}
