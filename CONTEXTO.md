@@ -146,7 +146,7 @@ CONTEXTO.md                Este archivo
 
 **Importante:** las páginas de especialidad, perfiles, gracias y legales se generan con un script que tiene Serenity (`build_pages.py`, con los textos en `data.json` y `legales.py`). Si alguien edita a mano una de esas páginas aquí, hay que avisarle a Alberto para pasar el mismo cambio al generador; si no, la siguiente vez que se generen se pierde. El inicio (`index.html`) sí se edita directamente.
 
-**Fotos de consultorios:** cada especialidad usa `img/consultorios/<esp>.webp` (768×1024), su miniatura `img/tour/<esp>-t.webp` (112×112) y la imagen para compartir `img/og/esp-<esp>.jpg` (1200×630). Para cambiar una foto basta con reemplazar esos tres archivos con el mismo nombre. 12 dic 2026: Medicina general ya usa la foto real del consultorio de pared verde que mandó Wendy.
+**Fotos de consultorios:** cada especialidad usa `img/consultorios/<esp>.webp` (768×1024), su miniatura `img/tour/<esp>-t.webp` (112×112) y la imagen para compartir `img/og/esp-<esp>.jpg` (1200×630). **Al cambiar una foto, ponle un nombre nuevo** (p. ej. `medicina-2026.webp`) y actualiza las rutas en `index.html` y en la página de la especialidad: el servidor y la CDN de Hostinger guardan las imágenes 30 días, así que reemplazar el archivo con el mismo nombre no se ve. 12 dic 2026: Medicina general usa la foto real del consultorio de pared verde que mandó Wendy (`medicina-2026`).
 
 ### 5.4 Cómo se publica
 
