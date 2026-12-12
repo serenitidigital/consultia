@@ -1120,14 +1120,16 @@ a:hover>.go,button:hover>.go,a:hover .hc-txt+.go,.member:hover .go,.who:hover .g
 .agenda-elige[hidden]{display:none}
 .agenda-elige p{max-width:40ch;line-height:1.5}
 .agenda-box.is-elige{min-height:260px}
-.arma-seguro{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:var(--azul-noche);color:var(--crema);font-size:14.5px;line-height:1.45}
-.arma-seguro strong{color:var(--blanco)}
-.arma-seguro[hidden]{display:none}
-.agenda-seguro{background:var(--azul-noche);color:var(--crema);border-radius:var(--radius-lg);padding:20px 22px;display:grid;gap:8px}
-.agenda-seguro-t{font-family:var(--serif);font-weight:700;font-size:21px;color:var(--blanco)}
-.agenda-seguro p{line-height:1.5;font-size:15.5px;max-width:60ch}
-.agenda-seguro strong{color:var(--blanco)}
-@media (max-width:420px){.agenda-tipo-ops{gap:8px}.agenda-tipo-op{padding:12px 14px;border-radius:16px}.agenda-tipo-op strong{font-size:16px}.agenda-tipo-op span{font-size:13.5px}}
+.agenda-seguro{background:#FFC93C;color:#2B1D00;border:3px solid #E0A100;border-radius:var(--radius-lg);padding:18px 20px;display:flex;gap:14px;align-items:flex-start;box-shadow:0 10px 26px rgba(224,161,0,.28)}
+.agenda-seguro .i-alerta{width:40px;height:40px;flex:none;color:#2B1D00}
+.agenda-seguro-t{font-family:var(--sans);font-weight:800;font-size:clamp(19px,2.2vw,23px);line-height:1.2;color:#2B1D00;text-transform:none}
+.agenda-seguro p{line-height:1.45;font-size:16.5px;margin:0}
+.agenda-seguro p+p{margin-top:6px}
+.agenda-seguro strong{font-weight:800}
+.arma-seguro{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:#FFC93C;color:#2B1D00;border:2px solid #E0A100;font-size:15px;line-height:1.45;display:flex;gap:10px;align-items:flex-start}
+.arma-seguro .i-alerta{width:26px;height:26px;flex:none}
+.arma-seguro strong{font-weight:800}
+.arma-seguro[hidden]{display:none}@media (max-width:420px){.agenda-tipo-ops{gap:8px}.agenda-tipo-op{padding:12px 14px;border-radius:16px}.agenda-tipo-op strong{font-size:16px}.agenda-tipo-op span{font-size:13.5px}}
 .agenda-spin{width:34px;height:34px;border-radius:50%;border:3px solid var(--salvia-claro);border-top-color:var(--salvia-oscuro);animation:ag-spin .9s linear infinite}
 @keyframes ag-spin{to{transform:rotate(360deg)}}
 @media (max-width:900px){
