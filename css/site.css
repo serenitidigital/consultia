@@ -256,8 +256,9 @@ p{margin:0}
 @media (max-width:760px){.member h3{margin-top:12px}.team-grid{--cols:2;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.team-grid>.member{grid-row:span 4}.member{padding:16px 14px 14px}.avatar{width:52px;height:52px;font-size:18px}.member h3{font-size:16px}.member .cred{display:none}}
 
 /* Integral */
-.integral{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
-.claims{display:flex;flex-direction:column;gap:26px}
+.integral{display:grid;grid-template-columns:1fr;gap:48px;align-items:start}
+.claims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+@media (max-width:960px){.claims{grid-template-columns:1fr;gap:26px}}
 .claim h3{font-size:28px}
 .claim p{margin-top:8px;color:var(--gris);font-size:16.5px;max-width:44ch}
 .compare{background:var(--blanco);border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--arena-oscuro)}

@@ -172,6 +172,8 @@ El sitio manda eventos a `dataLayer` (listos para Google Tag Manager). Los princ
 
 ---
 
+**Textos más cortos (12 dic 2026, a pedido de Wendy):** el sitio debe dejar ver rápido quiénes son los especialistas y cómo agendar. Se quitaron de la portada la sección «Así funciona», la tabla comparativa, la cita larga de «Nosotros», los textos largos de cada consultorio, las frases «Toca…» y las notas «por confirmar» de preguntas frecuentes; el equipo se titula «Nuestros 14 especialistas». En perfiles se quitaron las filas «Modalidad» y «Precio y duración» (decían «por confirmar»). No volver a meter texto de relleno.
+
 ## 6. Cómo agenda un paciente
 
 1. **Nos encuentra:** Google, Instagram, WhatsApp o recomendación.
