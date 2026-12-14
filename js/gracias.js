@@ -16,7 +16,7 @@
   if(t){
     $('gTitle').textContent = 'Tu cita con ' + t.first + ' quedó agendada';
     $('gName').textContent = t.name;
-    $('gRole').textContent = t.role + (sp ? ' · ' + sp.name : '');
+    $('gRole').textContent = t.role + (sp && !t.role.toLowerCase().includes(sp.name.toLowerCase()) ? ' · ' + sp.name : '');
     const img = $('gFoto'); img.src = '../' + t.foto; img.alt = t.name;
     const [fx, fy] = t.cara || [.5, .3];
     img.style.objectPosition = Math.round(fx * 100) + '% ' + Math.round(Math.min(1, fy * 1.1) * 100) + '%';
