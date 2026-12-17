@@ -1226,3 +1226,7 @@ mark.tbd{background:#FFE58A;color:var(--tinta);padding:0 4px;border-radius:4px}
 .arma-ok input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:var(--salvia)}
 .arma-ok input.is-bad{outline:2px solid #f0b4a4;outline-offset:2px}
 .arma-ok a{color:var(--crema);text-decoration:underline;text-underline-offset:3px}
+.agenda-cancela{margin-top:18px;background:#FFF6DC;color:#2B1D00;border:2px solid #E0A100;border-radius:var(--radius-lg);padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.agenda-cancela .i-reloj{width:30px;height:30px;flex:none;color:#B07D00}
+.agenda-cancela p{margin:0;font-size:15.5px;line-height:1.45}
+.agenda-cancela-t{font-family:var(--sans);font-weight:800;font-size:17.5px!important;line-height:1.25!important;margin-bottom:4px!important}
